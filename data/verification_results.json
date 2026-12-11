@@ -1,0 +1,84 @@
+{
+  "paper_id": "ARR-2026-1HR3DENYAZ9S8VCR",
+  "version": "v2",
+  "suite_1_fawzi_renner_and_markov": {
+    "status": "pass",
+    "d_levels_checked": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "ising_n5_exact_markov_factorization_configs": 32
+  },
+  "suite_2_fixed_points_and_quotient_mlsi": {
+    "status": "pass",
+    "pythagoras_exact_zero_residual": true,
+    "floor_exact_formula": "(1/4)*log(27/16)",
+    "lsi_vs_qmlsi_certificate_3pow8_lt_9pow5": "6561 < 59049"
+  },
+  "suite_3_bulk_collar_and_2d_vacuity": {
+    "status": "pass",
+    "n4_full_dir": "472/425",
+    "n4_v1_collar": "512/425",
+    "n4_v1_excess": "8/85",
+    "n4_v2_collar": "8/17",
+    "n4_commutator_nonzero_configs": 16,
+    "ladder_2x3_var_PU_X": "137113065/26020201",
+    "ladder_2x3_D_B_PU_X": "0"
+  },
+  "suite_4_ising_semigroup_paradox": {
+    "status": "pass",
+    "verified_chain_lengths": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "n9_rational_benchmarks": {
+      "1/4": {
+        "lambda_inf": "9/17",
+        "R_M9": "1495040/2620227",
+        "r_inst": "15/17"
+      },
+      "1/2": {
+        "lambda_inf": "1/5",
+        "R_M9": "192/775",
+        "r_inst": "3/5"
+      },
+      "3/4": {
+        "lambda_inf": "1/25",
+        "R_M9": "774144/11141675",
+        "r_inst": "7/25"
+      },
+      "9/10": {
+        "lambda_inf": "1/181",
+        "R_M9": "1121000000/61073108509",
+        "r_inst": "19/181"
+      }
+    },
+    "full_16state_invariance_verified": true
+  },
+  "suite_5_two_projection_inheritance_and_dfs": {
+    "status": "pass",
+    "ising_5spin_exact_spectrum": [
+      "0",
+      "16/25",
+      "1",
+      "34/25",
+      "2"
+    ],
+    "ising_5spin_exact_eta": "9/25",
+    "dfs_4d_kernel_dim": 4,
+    "dfs_4d_symmetric_spectrum": {
+      "0": 4,
+      "2/5": 4,
+      "8/5": 4,
+      "2": 4
+    },
+    "bloch_taylor_terms_verified": 5
+  }
+}

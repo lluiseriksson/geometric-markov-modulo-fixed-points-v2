@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or formal verification suite, please cite it as below."
+title: "Geometric Markov Bounds, Quotient-Space Contraction, and Structural Obstructions to Rate Inheritance Modulo Fixed-Point Algebras"
+version: "v2 (code v1.0.0)"
+date-released: "2026-12-11"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+identifiers:
+  - type: url
+    value: "https://airr.science/papers/ARR-2026-1HR3DENYAZ9S8VCR/"
+    description: "AIRR.SCIENCE Canonical Record ARR-2026-1HR3DENYAZ9S8VCR v2"
+repository-code: "https://github.com/lluiseriksson/geometric-markov-modulo-fixed-points-v2"
+license: MIT

@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.08in,right=0.92in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=3em
+\newcommand{\leanid}[1]{\texttt{\footnotesize\nolinkurl{#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Iop}{\mathbb{I}}
+\newcommand{\EP}{\mathrm{EP}}
+
+\title{\textbf{Geometric Markov Bounds, Quotient-Space Contraction, and Structural Obstructions to Rate Inheritance Modulo Fixed-Point Algebras}}
+\author{%
+  Lluis Eriksson\\
+  \small Independent Researcher, \"Ostersund, Sweden\\
+  \small \texttt{editor@airr.science}
+}
+\date{December 11, 2026 \quad (\texttt{ARR-2026-1HR3DENYAZ9S8VCR}, Version~2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, formally verified Version~2 reconstruction of \texttt{ARR-2026-1HR3DENYAZ9S8VCR} analyzing when static approximate Markovness across a geometric collar $B$ separating regions $A$ and $C$ constrains the dynamical decay rates of KMS-detailed-balanced Lindbladians $\calL$ modulo their fixed-point (decoherence-free) subalgebras $\calF = \ker(\calL)$. First, we explicitly audit and retire six mathematical and structural defects of the archived Version~1 release---including its broken single-collar conditional rate-inheritance theorem, its false semigroup decay claim on the $N=9$ Ising-$Z$ chain, its unproved Type~III AQFT split lift, and its 1D-only misdiagnosis of bulk-collar vacuity. Second, in finite-dimensional Type~I von Neumann algebras, we establish the exact sharpness of the squared-fidelity Fawzi--Renner constant ($F_{\max} = 1/d$ over all CPTP recovery maps on $d$-level maximally correlated states, refuting Version~1's $-2\log F$ factor for every $d \ge 2$), derive the exact relative-entropy Pythagoras decomposition $D(\rho_t \| \rho_\infty) = D(\rho_t \| E_{\calF}^*(\rho_0)) + D(E_{\calF}^*(\rho_0) \| \rho_\infty)$ modulo $\calF$, and prove exact geometric separation between full-state decay ($\lambda_{\mathrm{prim}} = \alpha_{\mathrm{prim}} = 0$ whenever $\dim\calF \ge 2$) and quotient-space decay, including a universal dimension-independent Quotient Modified Log-Sobolev Inequality (qMLSI) $\alpha_{\calF} \ge \frac{1}{2}\min_k \gamma_k$ for block conditional-expectation reset generators that strictly beats standard asymmetric LSI $\gamma(1-2p)/\ln((1-p)/p) \to 0$. Third, cleanly decoupling update-block radius $r_{\mathrm{blk}}$ from Hamiltonian interaction range $r_{\mathrm{int}}$, we prove the range-decoupled commuting-projection comparison on $U = B^{+(r_{\mathrm{blk}}+r_{\mathrm{int}})}$, establish the exact phase-transition threshold $t_c = \tanh(\beta_{\mathrm{crit}} J) = 1/2$ ($\beta_{\mathrm{crit}} J = \frac{1}{2}\ln 3$) above which Version~1's $B^{+r_{\mathrm{blk}}}$ bound fails on $N=4$ ($X = \sigma_0^z + \sigma_1^z$, exact rational excess $8/85$ at $t=3/5$), and prove a Universal All-Dimension Collar-Shadow Vacuity Theorem showing $\calD_B(P_U X) = 0$ identically on every finite graph whenever $A$ is separated from the active collar $W_B$ by its shadow $S_B = U \setminus W_B$ (witnessed by an exact rational 2D $2\times 3$ Ising ladder with $\Var_\mu(P_U X) = 137113065/26020201 > 0$ and $\calD_B(P_U X) = 0$). Fourth, we refute Version~1's single-collar rate-inheritance theorem via both a 7-site support-mismatch counterexample and a heterogeneous-rate product no-go theorem, and prove the Exact All-$N$ Ising-$Z$ Semigroup Decay Paradox: on every open chain ($N \ge 3, t \in (0,1)$), the true spectral gap on the $\calL$-invariant linear spin sector satisfies $\lambda_\infty(t) = (1-t)^2/(1+t^2) < \lambda_1(N,t) \le R(M_N; t) < r_{\mathrm{inst}}(t) = (1-t^2)/(1+t^2)$ with unbounded separation $r_{\mathrm{inst}}/\lambda_\infty = (1+t)/(1-t) = e^{2\beta J}$. Fifth, replacing the broken single-collar ansatz with overlapping block conditional expectations $E_1, E_2$ ($\calF = \ran E_1 \cap \ran E_2$) and Friedrichs cosine $\eta = \|E_1 E_2 - E_{\calF}\|_{L^2(\rho_\infty)}$, we prove an unconditional, eigenvector-free Sum-of-Squares Two-Projection Quotient Spectral Gap Theorem $\lambda_{\calF^\perp}(\calL_1 + \calL_2) \ge \Lambda(\lambda_1,\lambda_2;\eta) = \frac{1}{2}\bigl(\lambda_1 + \lambda_2 - \sqrt{(\lambda_1-\lambda_2)^2 + 4\lambda_1\lambda_2\eta^2}\bigr) \ge \min(\lambda_1,\lambda_2)(1-\eta)$, attaining exact equality on both the 5-spin Ising overlapping-block model ($\eta = 9/25, \lambda_{\mathrm{gap}} = 16/25$) and a 4-dimensional non-abelian decoherence-free tilted-dephasing quantum model ($\eta = 3/5, \lambda_{\calF^\perp} = 2/5$), alongside a $\chi^2$/R\'enyi-2 entropic-to-spectral bridge and commuting quotient-MLSI tensorization. All 48 algebraic, geometric, and rational theorem cores are formally machine-checked in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 \leanid{native_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}) paired with an AST-audited zero-float exact Python/SymPy verification suite (5 suites, 6/6 \texttt{pytest -W error}) in public MIT repository \url{https://github.com/lluiseriksson/geometric-markov-modulo-fixed-points-v2} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Version 2 Retraction Ledger}
+\label{sec:intro}
+
+Understanding how static spatial locality of an equilibrium state $\rho_\infty$ constrains the relaxation dynamics of a local open quantum or classical Markov semigroup $e^{t\calL}$ is a central problem in mathematical physics and quantum many-body theory~\cite{KastoryanoBrandao2016,BCGLPR2023,ChenRouze2025,KatoKuwahara2025,ZhangGopalakrishnan2025}. Across a tripartition $A$--$B$--$C$ where a geometric collar $B$ of width $w$ separates a bulk region $A$ from its exterior $C$, static conditional independence is quantified by the scalar conditional mutual information (CMI) $I_\rho(A:C|B) = S(\rho_{AB}) + S(\rho_{BC}) - S(\rho_B) - S(\rho_{ABC})$, which via the Fawzi--Renner theorem~\cite{FawziRenner2015} and rotated Petz recovery~\cite{JRSWW2018} controls quantitative state recoverability from $B$. On the dynamical side, when $\calL$ is a KMS-detailed-balanced Davies or heat-bath generator whose fixed-point (decoherence-free) subalgebra $\calF = \ker(\calL)$ is non-trivial ($\dim\calF \ge 2$), full-state convergence to $\rho_\infty$ is permanently blocked by an $\omega=0$ conservation floor, forcing any meaningful spectral or entropic decay theory to operate strictly on the quotient sector $\calF^\perp = \ker(E_{\calF})$ modulo the $\rho_\infty$-preserving conditional expectation $E_{\calF}$~\cite{FrigerioVerri1982,Takesaki1972,GaoJungeLaRacuente2020}.
+
+\paragraph{Relationship to companion upgrades.}
+This manuscript is a complete, self-contained Version~2 reconstruction of \texttt{ARR-2026-1HR3DENYAZ9S8VCR}, strictly distinct from its upgraded companions: \texttt{ARR-2025-528FY1PGWT8QEVWQ}~\cite{ErikssonRIP2026} analyzes evanescent Feshbach--Schur spectral scaling across tight-binding cavity buffers and dynamical decoupling, while \texttt{ARR-2026-34XCH3HCWK9ENB44}~\cite{ErikssonPipeline2026} formalizes battery-assisted thermal maintenance power pipelines. By contrast, the present work focuses exclusively on the exact \emph{quotient-space geometry modulo fixed-point algebras} $\calF = \ker(\calL)$, the \emph{bulk--collar Dirichlet comparison and all-dimension collar-shadow obstructions}, the \emph{exact 1D Ising-$Z$ semigroup decay paradox}, and an \emph{unconditional two-projection block-covering rate-inheritance theorem modulo $\calF$}.
+
+\paragraph{Retraction and resolution of all Version~1 defects.}
+Independent hostile audits of the archived Version~1 record identified six decisive mathematical, logical, and presentation defects. Table~\ref{tab:retraction} records each defect alongside its exact resolution in this Version~2 reconstruction.
+
+\begin{table}[t]
+\centering
+\caption{Complete Version~1 $\to$ Version~2 Retraction, Refutation, and Resolution Ledger for \texttt{ARR-2026-1HR3DENYAZ9S8VCR}.}
+\label{tab:retraction}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.1cm}p{4.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{v1 Item} & \textbf{Identified Defect} & \textbf{Exact v2 Resolution} \\
+\midrule
+Lemma~3.1, Cor.~3.4, Sec.~7(4) & Squared-fidelity FR constant $-2\log F$ overclaimed; Cor.~3.4 omitted full-rank/support hypothesis; Sec.~7(4) tested unrotated Petz without noting rotated-Petz necessity. & Restored full-rank/support hypotheses; proved constant $1$ is sharp and refuted $-2\log F$ over \emph{all} CPTP maps for all $d \ge 2$ (Thm.~\ref{thm:fr-sharpness}); clarified rotated vs.\ unrotated Petz scope. \\
+Sec.~3.4 (Defs.~3.5--3.6) & Type~III AQFT split lift lacked unitality and locality compatibility, mixed infinite-dimensional Type~I split factors with finite-$d_w$ regularization $I/d_w$, and collapsed under $\inf_{\iota_w}$. & \textbf{Formally retired} as out of scope; v2 works strictly in rigorous finite-dimensional Type~I von Neumann algebras $\calA \subseteq \calB(\calH)$ (Sec.~\ref{sec:scope}). \\
+Thm.~5.4 \& Assump.~A.8 & Support mismatch ($B$ in Hyp.~(ii) vs.\ $B^{+r}$ in Assump.~A.8), unused CMI hypothesis, unquantified $C_0$, and tautology at $\varepsilon(w)=0$. & \textbf{Explicitly refuted} by 7-site support-mismatch counterexample and heterogeneous-rate product no-go (Thm.~\ref{thm:v1-thm54-refutation}); replaced by unconditional Two-Projection Quotient Gap Theorem (Thm.~\ref{thm:two-proj}). \\
+Cor.~5.5 \& Cor.~A.6 & Omitted invariant-subspace verification and asserted $\|e^{t\calL}(\sigma_2^z)\|_{2,\mu} \le e^{-0.266 t}$, violated on $N=9$ Ising-$Z$ ($\lambda_1 \approx 0.0589 < R(M_9) \approx 0.0643 < 0.266$). & \textbf{Explicitly refuted} for \emph{all} $N \ge 3$ and \emph{all} $\beta J > 0$ via exact closed-form single-spin invariant sector analysis and unbounded ratio $r_{\mathrm{inst}}/\lambda_\infty = e^{2\beta J}$ (Thm.~\ref{thm:ising-paradox}). \\
+Prop.~A.4, Rem.~A.2, Rem.~A.7 & Overloaded radius $r$ ($r_{\mathrm{blk}}$ vs.\ $r_{\mathrm{int}}$); misdiagnosed $\lambda'_B = 0$ as a 1D-only degeneracy. & Decoupled $r_{\mathrm{blk}}$ and $r_{\mathrm{int}}$ (Thm.~\ref{thm:range-decoupled}); proved exact $N=4$ phase transition $t_c = 1/2$ ($\beta_{\mathrm{crit}} J = \frac{1}{2}\ln 3$, Thm.~\ref{thm:n4-threshold}); proved Universal All-Dimension Collar-Shadow Vacuity Theorem + exact 2D $2\times 3$ ladder witness (Thm.~\ref{thm:collar-shadow}). \\
+Apps.~B--C & Empty stubs with orphaned figures and undefined symbols ($\gamma_{\mathrm{eff}}(Z_0), D_0^A, R_{\mathrm{opt}},$ etc.). & Retired completely; all four v2 figures and all tables are deterministically generated with every symbol explicitly defined and machine-verified. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Finite-Dimensional Recoverability and Exact Quotient Contraction Modulo \texorpdfstring{$\calF$}{F}}
+\label{sec:fixed-points}
+
+Throughout this manuscript we work in finite-dimensional Type~I von Neumann algebras $\calA \subseteq \calB(\calH)$ ($\dim\calH < \infty$), with natural logarithms ($\ln = \log$), von Neumann entropy $S(\sigma) := -\Tr(\sigma \ln \sigma)$, Umegaki relative entropy $D(\rho \| \sigma) := \Tr(\rho(\ln\rho - \ln\sigma))$ whenever $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\sigma)$, and squared Uhlmann fidelity $F(\sigma, \tau) := \|\sqrt{\sigma}\sqrt{\tau}\|_1^2$.
+
+\subsection{Sharp Fawzi--Renner Recoverability and All-CPTP Refutation of \texorpdfstring{$-2\log F$}{-2 log F}}
+
+\begin{theorem}[Sharp Squared-Fidelity Recovery and All-CPTP Refutation of $-2\log F$]
+\label{thm:fr-sharpness}
+Let $\calH_{ABC} = \calH_A \otimes \calH_B \otimes \calH_C$ be finite-dimensional and let $\rho_{ABC} > 0$ be a full-rank state (more generally, any state with $\operatorname{supp}(\rho_{ABC}) \subseteq \operatorname{supp}(\rho_{AB} \otimes \Iop_C)$ and $\operatorname{supp}(\rho_{BC}) \subseteq \operatorname{supp}(\rho_B \otimes \Iop_C)$).
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Recoverability bound (Fawzi--Renner / rotated Petz~\cite{FawziRenner2015,JRSWW2018}).} There exists a CPTP recovery map $\calR_{B \to BC} : \calB(\calH_B) \to \calB(\calH_{BC})$ (explicitly realized by the universal twirled/rotated Petz map $\int_{\R} dt\,\beta_0(t)\,\calR^{\mathrm{Petz},t}_{B\to BC}$) such that
+  \begin{equation}
+    I_\rho(A : C | B) \;\ge\; -\ln F\!\Bigl(\rho_{ABC},\, (\id_A \otimes \calR_{B \to BC})(\rho_{AB})\Bigr).
+    \label{eq:fr-bound}
+  \end{equation}
+  In particular, if $I_\rho(A:C|B) \le \delta$ for some $\delta \ge 0$, then $F \ge e^{-\delta}$ and
+  \begin{equation}
+    1 - F \;\le\; 1 - e^{-\delta} \;\le\; \delta.
+    \label{eq:fr-linear-slack}
+  \end{equation}
+  \item \textbf{Sharpness of constant $1$ and all-CPTP refutation of Version~1's $-2\log F$.} For every integer $d \ge 2$, let $\calH_A = \calH_C = \C^d$, $\calH_B = \C$ (trivial collar), and consider the maximally correlated classical state $\rho_{AC}^{(d)} := \frac{1}{d}\sum_{j=0}^{d-1} |jj\rangle\langle jj|$. Then $I_{\rho^{(d)}}(A:C|B) = \ln d$, and for \emph{every} CPTP map $\calR : \C \to \calB(\calH_C)$,
+  \begin{equation}
+    F\!\Bigl(\rho_{AC}^{(d)},\, (\id_A \otimes \calR)(\rho_A^{(d)})\Bigr) \;\le\; \frac{1}{d},
+    \label{eq:fr-sharp-max}
+  \end{equation}
+  with equality attained at $\calR(1) = \rho_C^{(d)} = \Iop_d/d$. Consequently,
+  \begin{equation}
+    \inf_{\calR\ \mathrm{CPTP}} \bigl[-\ln F(\rho_{AC}^{(d)}, (\id_A \otimes \calR)(\rho_A^{(d)}))\bigr] = \ln d = I_{\rho^{(d)}}(A:C|B),
+  \end{equation}
+  so constant $1$ in~\eqref{eq:fr-bound} is exact, whereas Version~1's squared-fidelity inequality $I_\rho(A:C|B) \ge -2\ln F$ fails by the strict excess $\ln d > 0$ over \emph{all} CPTP recovery maps simultaneously.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) restates~\cite{FawziRenner2015,JRSWW2018} with the full-rank/support hypothesis restored;~\eqref{eq:fr-linear-slack} follows from $e^{-\delta} \ge 1 - \delta$ (Lean: \leanid{fr_linear_recovery_slack}). For part~(b), $\rho_A^{(d)} = \rho_C^{(d)} = \Iop_d / d$ and $S(\rho_{AC}^{(d)}) = S(\rho_A^{(d)}) = S(\rho_C^{(d)}) = \ln d$, so $I_{\rho^{(d)}}(A:C|B) = \ln d$. Any CPTP map $\calR : \C \to \calB(\C^d)$ outputs a fixed density matrix $\tau = \calR(1)$ with diagonal probabilities $q_j := \langle j | \tau | j \rangle \ge 0$, $\sum_{j=0}^{d-1} q_j = 1$. Since $\rho_{AC}^{(d)}$ is diagonal in $\{|jj\rangle\}$ with entries $1/d$, the positive semidefinite matrix $\sqrt{\rho_{AC}^{(d)}}(\rho_A^{(d)} \otimes \tau)\sqrt{\rho_{AC}^{(d)}}$ is diagonal in $\{|jj\rangle\}$ with entries $q_j / d^2$. Therefore
+\[
+  F\!\Bigl(\rho_{AC}^{(d)},\, \rho_A^{(d)} \otimes \tau\Bigr)
+  \;=\; \left(\sum_{j=0}^{d-1} \frac{\sqrt{q_j}}{d}\right)^2
+  \;\le\; \frac{1}{d^2}\cdot d \sum_{j=0}^{d-1} q_j \;=\; \frac{1}{d},
+\]
+by finite Cauchy--Schwarz (\leanid{of_cauchy_schwarz_list}, \leanid{fr_classical_maximally_correlated_sharpness}), with equality at $q_j = 1/d$. Taking $-\ln$ yields $-\ln F \ge \ln d = I$, hence $-2\ln F \ge 2\ln d > \ln d = I$ for every $d \ge 2$ (\leanid{fr_v1_factor_two_refuted_all_cptp}).
+\end{proof}
+
+\begin{remark}[Rotated vs.\ unrotated Petz recovery]
+Version~1's Section~7(4) tested~\eqref{eq:fr-bound} using only the \emph{unrotated} Petz map $\calR^{\mathrm{Petz}}_{B\to BC}(X_B) = \rho_{BC}^{1/2}(\rho_B^{-1/2} X_B \rho_B^{-1/2} \otimes \Iop_C)\rho_{BC}^{1/2}$. While the unrotated Petz map is exact on commuting/classical-quantum Markov states ($I = 0 \iff F = 1$, verified exactly on our 5-spin Ising Markov chain in Suite~1), Fawzi--Renner~\cite{FawziRenner2015} and~\cite{JRSWW2018} establish~\eqref{eq:fr-bound} only for a rotated/twirled recovery channel; for general non-commuting data-processing differences $D(\rho\|\sigma) - D(\calN(\rho)\|\calN(\sigma))$, the unrotated Petz map is known not to satisfy the bound universally.
+\end{remark}
+
+\subsection{Fixed-Point Subalgebra \texorpdfstring{$\calF = \ker(\calL)$}{F = ker(L)}, \texorpdfstring{$s$}{s}-Uniform Projections, and Pythagoras Modulo \texorpdfstring{$\calF$}{F}}
+
+Let $\calL : \calA \to \calA$ be a finite-dimensional Heisenberg-picture GKLS generator with faithful full-rank stationary state $\rho_\infty > 0$ ($\calL^*(\rho_\infty) = 0$). For each $s \in [0, 1]$, define the weighted inner product
+\[
+  \langle X, Y \rangle_{s,\rho_\infty} := \Tr\!\bigl(\rho_\infty^{1-s} X^\dagger \rho_\infty^s Y\bigr), \qquad \|X\|_{s,\rho_\infty}^2 := \langle X, X \rangle_{s,\rho_\infty}.
+\]
+We write $\langle X, Y \rangle_{\rho_\infty} := \langle X, Y \rangle_{1/2,\rho_\infty}$ for the KMS inner product and $\calE(X, Y) := -\langle X, \calL(Y) \rangle_{\rho_\infty}$ for the KMS Dirichlet form. We assume $\calL$ satisfies GNS detailed balance ($\langle X, \calL(Y)\rangle_{0,\rho_\infty} = \langle \calL(X), Y\rangle_{0,\rho_\infty}$, as holds for all Davies generators~\cite{Davies1974}), which implies KMS symmetry ($\langle X, \calL(Y)\rangle_{1/2,\rho_\infty} = \langle \calL(X), Y\rangle_{1/2,\rho_\infty}$), commutation with the modular group $\sigma_t^{\rho_\infty}(X) := \rho_\infty^{it} X \rho_\infty^{-it}$, and $\calE(X,X) \ge 0$.
+
+\begin{theorem}[Fixed-Point Algebra Decomposition, Quotient $L^2$ Contraction, and Pythagoras Modulo $\calF$]
+\label{thm:fixed-point-decomp}
+Under finite-dimensional GNS detailed balance with faithful stationary state $\rho_\infty > 0$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Multiplicative fixed-point algebra and $s$-uniform conditional expectation.} The kernel $\calF := \ker(\calL) = \{X \in \calA : \calL(X) = 0\}$ is a unital $*$-subalgebra of $\calA$ invariant under $\sigma_t^{\rho_\infty}$. By Takesaki's theorem~\cite{Takesaki1972} (elementary via Wedderburn decomposition $\calF \cong \bigoplus_{k=1}^m M_{d_k}(\C) \otimes \Iop_{n_k}$), there exists a unique $\rho_\infty$-preserving faithful conditional expectation $E_{\calF} : \calA \to \calF$ which is the orthogonal projection onto $\calF$ in $\langle \cdot, \cdot \rangle_{s,\rho_\infty}$ simultaneously for \emph{every} $s \in [0,1]$, satisfies $\calL \circ E_{\calF} = E_{\calF} \circ \calL = 0$, $e^{t\calL} \circ E_{\calF} = E_{\calF}$, and
+    \begin{align}
+    \|X\|_{2,\rho_\infty}^2 &= \|E_{\calF}(X)\|_{2,\rho_\infty}^2 + \|X - E_{\calF}(X)\|_{2,\rho_\infty}^2, \notag\\
+    \calE(X, X) &= \calE\bigl(X - E_{\calF}(X),\, X - E_{\calF}(X)\bigr).
+    \label{eq:dir-invariance}
+  \end{align}
+  \item \textbf{Quotient spectral gap and $L^2$ contraction.} Defining the quotient spectral gap
+  \begin{equation}
+    \lambda_{\calF^\perp}(\calL) := \inf_{\substack{Y \in \calF^\perp \\ Y \neq 0}} \frac{\calE(Y, Y)}{\|Y\|_{2,\rho_\infty}^2} > 0 \qquad \bigl(\calF^\perp := \ker(E_{\calF})\bigr),
+    \label{eq:quotient-gap-def}
+  \end{equation}
+  every observable $X \in \calA$ obeys $\|e^{t\calL}(X) - E_{\calF}(X)\|_{2,\rho_\infty} \le e^{-\lambda_{\calF^\perp}(\calL) t} \|X - E_{\calF}(X)\|_{2,\rho_\infty}$ for all $t \ge 0$.
+  \item \textbf{Umegaki--Petz Pythagoras modulo $\calF$.} Let $E_{\calF}^* : \calS(\calH) \to \calS(\calH)$ be the trace-dual Schrödinger projection onto fixed states ($\Tr(E_{\calF}^*(\rho) X) = \Tr(\rho E_{\calF}(X))$). For every full-rank state $\rho$ and every $t \ge 0$, letting $\rho_t := e^{t\calL^*}(\rho)$, we have $E_{\calF}^*(\rho_t) = E_{\calF}^*(\rho_0)$ and the exact invariant splitting
+  \begin{equation}
+    D(\rho_t \| \rho_\infty) \;=\; D\bigl(\rho_t \,\|\, E_{\calF}^*(\rho_0)\bigr) \;+\; D\bigl(E_{\calF}^*(\rho_0) \,\|\, \rho_\infty\bigr),
+    \label{eq:rel-ent-pythagoras}
+  \end{equation}
+  where the second term is strictly time-independent (the exact entropic $\omega = 0$ conservation floor), hence $D(\rho_t \| \rho_\infty) \ge D(E_{\calF}^*(\rho_0) \| \rho_\infty)$ for all $t \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Under GNS detailed balance, $\calL(X^\dagger X) - \calL(X^\dagger) X - X^\dagger \calL(X) = \sum_\alpha [L_\alpha, X]^\dagger [L_\alpha, X] \ge 0$; for $X \in \ker(\calL)$, taking $\Tr(\rho_\infty\,\cdot\,)$ forces $[L_\alpha, X] = 0$ for all jump operators $L_\alpha$ and $[H, X] = 0$, so $\calF$ is a $*$-subalgebra~\cite{FrigerioVerri1982}. Since $\calL$ commutes with $\sigma_t^{\rho_\infty}$, $\calF$ is $\sigma_t^{\rho_\infty}$-invariant, hence Takesaki's conditional expectation $E_{\calF}$ exists uniquely and commutes with the modular operator $\Delta_{\rho_\infty}(X) = \rho_\infty X \rho_\infty^{-1}$. Consequently $\langle X, E_{\calF}(Y)\rangle_{s,\rho_\infty} = \Tr(\rho_\infty^{1-s} X^\dagger \rho_\infty^s E_{\calF}(Y)) = \Tr(\rho_\infty E_{\calF}(\Delta_{\rho_\infty}^{-s}(X^\dagger)) Y) = \langle E_{\calF}(X), Y\rangle_{s,\rho_\infty}$ for all $s \in [0,1]$, establishing $s$-uniform orthogonality. Equation~\eqref{eq:dir-invariance} follows from $\calE(E_{\calF}(X), Y) = 0$ (\leanid{of_projection_pythagoras}, \leanid{fixed_point_quotient_dirichlet_invariance}).
+
+(b) In finite dimension $\calF^\perp$ is finite-dimensional and $\calL|_{\calF^\perp}$ is strictly negative definite, so $\lambda_{\calF^\perp}(\calL) > 0$. Writing $Y_t := e^{t\calL}(X) - E_{\calF}(X) = e^{t\calL}(X - E_{\calF}(X)) \in \calF^\perp$, KMS symmetry gives $\frac{d}{dt}\|Y_t\|_{2,\rho_\infty}^2 = -2\calE(Y_t, Y_t) \le -2\lambda_{\calF^\perp}\|Y_t\|_{2,\rho_\infty}^2$, and Gr\"onwall's lemma concludes.
+
+(c) Since $E_{\calF}^* \circ e^{t\calL^*} = (e^{t\calL} \circ E_{\calF})^* = E_{\calF}^*$, we have $E_{\calF}^*(\rho_t) = E_{\calF}^*(\rho_0) =: \sigma$. Because $\sigma$ and $\rho_\infty$ both belong to $\ran(E_{\calF}^*)$ and $\rho_\infty$ is faithful, $\ln\sigma - \ln\rho_\infty \in \calF$ (directly visible in the Wedderburn decomposition $\rho_\infty = \bigoplus_k w_k \tau_k \otimes \omega_k$ and $\sigma = \bigoplus_k \tilde{\tau}_k \otimes \omega_k$, where $\ln\sigma - \ln\rho_\infty = \bigoplus_k (\ln\tilde{\tau}_k - \ln(w_k\tau_k))\otimes \Iop_{n_k} \in \calF$). Hence $\Tr(\rho_t (\ln\sigma - \ln\rho_\infty)) = \Tr(E_{\calF}^*(\rho_t)(\ln\sigma - \ln\rho_\infty)) = \Tr(\sigma(\ln\sigma - \ln\rho_\infty))$, yielding~\eqref{eq:rel-ent-pythagoras}. Non-negativity $D(\rho_t\|\sigma) \ge 0$ gives the floor bound (\leanid{relative_entropy_pythagoras_modulo_F}).
+\end{proof}
+
+\subsection{Exact Separation Between Full-State Decay and Quotient MLSI}
+
+Define the \emph{quotient entropy production} $\EP(\rho) := -\frac{d}{dt} D(\rho_t \| E_{\calF}^*(\rho_0))\big|_{t=0} = -\Tr\bigl(\calL^*(\rho)(\ln\rho - \ln E_{\calF}^*(\rho))\bigr)$ and the \emph{Quotient Modified Log-Sobolev Inequality (qMLSI)} constant~\cite{GaoJungeLaRacuente2020,BCGLPR2023}:
+\begin{equation}
+  \alpha_{\calF}(\calL) := \inf_{\substack{\rho > 0 \\ \rho \neq E_{\calF}^*(\rho)}} \frac{\EP(\rho)}{2\,D(\rho \| E_{\calF}^*(\rho))},
+  \label{eq:qmlsi-def}
+\end{equation}
+which integrates to $D(\rho_t \| E_{\calF}^*(\rho_0)) \le e^{-2\alpha_{\calF}(\calL) t} D(\rho_0 \| E_{\calF}^*(\rho_0))$. By contrast, the \emph{primitive} spectral gap $\lambda_{\mathrm{prim}}$ and primitive MLSI constant $\alpha_{\mathrm{prim}}$ take the infimum over all $X \perp \Iop$ and all $\rho \neq \rho_\infty$ relative to $\rho_\infty$.
+
+\begin{theorem}[Primitive Vanishing, Universal Quotient MLSI, and Asymmetric LSI Separation]
+\label{thm:qmlsi-separation}
+Let $\calL$ be a finite-dimensional GNS-detailed-balanced generator with faithful $\rho_\infty > 0$ and fixed-point algebra $\calF = \ker(\calL)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Primitive collapse when $\dim\calF \ge 2$.} Whenever $\dim\calF \ge 2$, both naive full-state constants vanish identically: $\lambda_{\mathrm{prim}}(\calL) = 0$ and $\alpha_{\mathrm{prim}}(\calL) = 0$.
+  \item \textbf{Quotient linearization inequality.} For every finite-dimensional $\calL$, $\alpha_{\calF}(\calL) \le \lambda_{\calF^\perp}(\calL)$.
+  \item \textbf{Universal dimension-independent qMLSI for block conditional-expectation resets.} Let $P_1, \dots, P_m \in Z(\calF)$ be orthogonal central projections of $\calF$ summing to $\Iop$, let $\gamma_1, \dots, \gamma_m > 0$ with $\gamma_{\min} := \min_k \gamma_k$, and consider the block reset generator $\calL_{\mathrm{reset}} := \sum_{k=1}^m \gamma_k P_k (E_{\calF} - \id)$. Then $\ker(\calL_{\mathrm{reset}}) = \calF$, $\lambda_{\calF^\perp}(\calL_{\mathrm{reset}}) = \gamma_{\min}$, and for every full-rank state $\rho \in \calS(\calH)$,
+  \begin{align}
+    \EP(\rho) \;&=\; \sum_{k=1}^m \gamma_k \Bigl(D_k\bigl(\rho \,\|\, E_{\calF}^*(\rho)\bigr) + D_k\bigl(E_{\calF}^*(\rho) \,\|\, \rho\bigr)\Bigr) \notag\\
+    &\ge\; \gamma_{\min}\,D\bigl(\rho \,\|\, E_{\calF}^*(\rho)\bigr),
+    \label{eq:universal-qmlsi}
+  \end{align}
+  where $D_k(\sigma \| \tau) := \Tr(P_k \sigma (\ln\sigma - \ln\tau)) \ge 0$ is the block relative entropy. Consequently,
+  \begin{equation}
+    \alpha_{\calF}(\calL_{\mathrm{reset}}) \;\ge\; \frac{\gamma_{\min}}{2} \;>\; 0,
+    \label{eq:universal-qmlsi-const}
+  \end{equation}
+  independently of Hilbert-space dimension and stationary-state asymmetry.
+  \item \textbf{Strict separation from standard LSI.} On any 2-state reset block with stationary probabilities $(p, 1-p)$ ($0 < p < 1/2$) and rate $\gamma > 0$, the standard logarithmic Sobolev constant is $\alpha_{\mathrm{LSI}}(p) = \gamma\frac{1-2p}{\ln((1-p)/p)}$~\cite{DiaconisSaloffCoste1996}, which vanishes as $O(1/\ln(1/p)) \to 0$ as $p \to 0^+$ and satisfies $\alpha_{\mathrm{LSI}}(p) < \frac{\gamma}{2} \le \alpha_{\calF}(\calL_{\mathrm{reset}})$ for every $p \in (0, 1/2)$ (certified algebraically at $p = 1/10$ via $3^8 = 6561 < 59049 = 9^5$, giving $\ln 9 > 8/5 = 2(1-2p)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $\dim\calF \ge 2$, there exists nonzero $Y \in \calF$ with $\Tr(\rho_\infty Y) = 0$; then $\calE(Y, Y) = 0$ while $\|Y\|_{2,\rho_\infty}^2 > 0$, forcing $\lambda_{\mathrm{prim}} = 0$ (\leanid{primitive_spectral_gap_vanishes_nontrivial_F}). Likewise, picking a full-rank state $\rho \neq \rho_\infty$ with $E_{\calF}^*(\rho) = \rho$ (e.g.\ perturbing block weights in $Z(\calF)$) gives $\calL^*(\rho) = 0 \implies \EP(\rho) = 0$ while $D(\rho\|\rho_\infty) > 0$, forcing $\alpha_{\mathrm{prim}} = 0$ (\leanid{primitive_mlsi_vanishes_nontrivial_F}).
+
+(b) Fix any self-adjoint $X \in \calF^\perp \setminus \{0\}$ and define $\rho_\varepsilon := \rho_\infty + \varepsilon \int_0^1 \rho_\infty^{1-s} X \rho_\infty^s\,ds$ for sufficiently small $\varepsilon > 0$. Since $X \in \calF^\perp$, $E_{\calF}^*(\rho_\varepsilon) = \rho_\infty$. Expanding $D(\rho_\varepsilon \| \rho_\infty) = \frac{1}{2}\varepsilon^2 \langle X, X\rangle_{\mathrm{BKM}} + O(\varepsilon^3)$ and $\EP(\rho_\varepsilon) = \varepsilon^2 \langle X, -\calL(X)\rangle_{\mathrm{BKM}} + O(\varepsilon^3)$ (where $\langle X, Y\rangle_{\mathrm{BKM}} = \int_0^1 \langle X, Y\rangle_{s,\rho_\infty}\,ds$, and $-\calL$ has the exact same spectrum in every $s$-inner product under GNS detailed balance), dividing by $\varepsilon^2$ and letting $\varepsilon \to 0^+$ yields $\alpha_{\calF}(\calL) \le \lambda_{\calF^\perp}(\calL)$ (\leanid{quotient_mlsi_spectral_linearization_bound}).
+
+(c) For $\calL_{\mathrm{reset}}^*(\rho) = \sum_{k=1}^m \gamma_k P_k (E_{\calF}^*(\rho) - \rho)$, direct substitution gives
+\begin{align*}
+  \EP(\rho) &= \sum_{k=1}^m \gamma_k \Tr\!\Bigl(P_k(\rho - E_{\calF}^*(\rho))(\ln\rho - \ln E_{\calF}^*(\rho))\Bigr) \\
+  &= \sum_{k=1}^m \gamma_k \Bigl(D_k(\rho \| E_{\calF}^*(\rho)) + D_k(E_{\calF}^*(\rho) \| \rho)\Bigr).
+\end{align*}
+Because $P_k \in Z(\calF)$, $P_k \rho P_k$ and $P_k E_{\calF}^*(\rho) P_k$ have identical trace $m_k = \Tr(P_k \rho) > 0$; Klein's inequality on each normalized block density matrix yields $D_k(\rho \| E_{\calF}^*(\rho)) \ge 0$ and $D_k(E_{\calF}^*(\rho) \| \rho) \ge 0$, whence $\EP(\rho) \ge \gamma_{\min}\sum_k D_k(\rho \| E_{\calF}^*(\rho)) = \gamma_{\min} D(\rho \| E_{\calF}^*(\rho))$ (\leanid{universal_reset_quotient_mlsi_lower_bound}).
+
+(d) For $a := 1 - 2p \in (0, 1)$, Taylor expansion of $\ln((1+a)/(1-a)) = 2(a + a^3/3 + \dots) > 2a$ shows $L := \ln((1-p)/p) > 2a$, hence $\gamma a / L < \gamma / 2 \le \alpha_{\calF}$ (\leanid{lsi_vs_qmlsi_asymmetric_separation}).
+\end{proof}
+
+Figure~\ref{fig:qmlsi} illustrates both the uniform $\gamma/2$ qMLSI floor vs.\ vanishing asymmetric LSI (panel~a) and the exact Pythagoras dynamics on our 2-block benchmark from Suite~2 ($\pi = (\frac{1}{10}, \frac{4}{10}, \frac{1}{4}, \frac{1}{4})$, $\rho_0 = (\frac{1}{4}, \frac{1}{2}, \frac{1}{6}, \frac{1}{12})$, $\gamma_1=2, \gamma_2=3$, exact floor $D(E_{\calF}^*(\rho_0)\|\pi) = \frac{1}{4}\ln\frac{27}{16}$, panel~b).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_quotient_mlsi_separation.pdf}
+  \caption{(a) Exact separation between the universal dimension-independent Quotient MLSI constant $\alpha_{\calF}(p)/\gamma \ge 1/2$ (Theorem~\ref{thm:qmlsi-separation}(c)) and the standard asymmetric LSI constant $(1-2p)/\ln((1-p)/p) \to 0$ on a 2-state reset block. (b) Relative-entropy Pythagoras modulo $\calF$ (Theorem~\ref{thm:fixed-point-decomp}(c)) on the 2-block reset model ($\gamma_1=2, \gamma_2=3$): global $D(\rho_t \| \rho_\infty)$ stalls at the strictly positive $\omega=0$ floor $\frac{1}{4}\ln(27/16)$, while quotient $D(\rho_t \| E_{\calF}^*(\rho_0))$ decays exponentially under the proved bound $e^{-\gamma_{\min} t}$.}
+  \label{fig:qmlsi}
+\end{figure}
+
+\section{Range-Decoupled Bulk--Collar Comparison, Sharpness Threshold, and All-Dimension Collar-Shadow Vacuity}
+\label{sec:bulk-collar}
+
+We now formalize the classical commuting (diagonal) heat-bath setting on an arbitrary finite graph, cleanly separating the two distinct radii that Version~1 overloaded under a single symbol $r$.
+
+\begin{definition}[Range-Decoupled Graph Geometry and Heat-Bath Dirichlet Form]
+\label{def:graph-geom}
+Let $G = (V, E)$ be a finite simple graph with graph distance $d_G$, finite single-site alphabet $\Omega$, and a strictly positive Gibbs measure $\mu$ on $\Omega^V$ of \emph{interaction range} $r_{\mathrm{int}} \ge 1$: for every $S \subseteq V$, the conditional law $\mu(\cdot_S \mid \sigma(S^c))$ depends only on the configuration in the $r_{\mathrm{int}}$-neighborhood $S^{+r_{\mathrm{int}}} := \{v \in V : d_G(v, S) \le r_{\mathrm{int}}\}$ (global Markov property across $r_{\mathrm{int}}$-thick separators). Let $\calZ$ be a finite family of update blocks $Z \subseteq V$ with heat-bath conditional expectations $E_Z f := \E_\mu[f \mid \sigma(Z^c)]$ and generator $\calL := \sum_{Z \in \calZ} (E_Z - \id)$ on $L^2(\mu)$, whose Dirichlet form is $-\langle X, \calL X\rangle_\mu = \sum_{Z \in \calZ} \E_\mu[\Var_Z(X)]$. Given a collar $B \subseteq V$ and an \emph{update-block radius} $r_{\mathrm{blk}} \ge 0$, define the collar block family $\calZ_B := \{Z \in \calZ : Z \subseteq B^{+r_{\mathrm{blk}}}\}$, the \emph{active collar region} $W_B := \bigcup_{Z \in \calZ_B} Z \subseteq B^{+r_{\mathrm{blk}}}$, the \emph{collar Dirichlet form} $\calD_B(X) := \sum_{Z \in \calZ_B} \E_\mu[\Var_Z(X)]$, and for any conditioning set $U \subseteq V$, the orthogonal projection $P_U := \E_\mu[\,\cdot \mid \sigma(U)]$.
+\end{definition}
+
+\begin{theorem}[Range-Decoupled Commuting-Projection Bulk--Collar Comparison]
+\label{thm:range-decoupled}
+In the setting of Definition~\ref{def:graph-geom}, let $U \subseteq V$ satisfy $\bigcup_{Z \in \calZ_B} Z^{+r_{\mathrm{int}}} \subseteq U$ (in particular, $U = B^{+(r_{\mathrm{blk}} + r_{\mathrm{int}})}$). Then for every $Z \in \calZ_B$, $E_Z$ and $P_U$ commute as orthogonal projections on $L^2(\mu)$ ($E_Z P_U = P_U E_Z$), and consequently for every $X \in L^2(\mu)$,
+\begin{equation}
+  -\langle X, \calL X\rangle_\mu \;\ge\; \calD_B(X) \;\ge\; \calD_B(P_U X).
+  \label{eq:range-decoupled}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $Z \in \calZ_B$. Because $Z^{+r_{\mathrm{int}}} \subseteq U$, the conditional distribution $\mu(\cdot_Z \mid \sigma(Z^c))$ depends only on coordinates in $Z^{+r_{\mathrm{int}}} \setminus Z \subseteq U$; hence $E_Z$ maps $\sigma(U)$-measurable functions into $\sigma(U)$-measurable functions. For any $\sigma(U)$-measurable test function $g$ and any $f \in L^2(\mu)$, self-adjointness of $E_Z$ and $P_U$ gives $\langle g, E_Z P_U f\rangle_\mu = \langle E_Z g, P_U f\rangle_\mu = \langle E_Z g, f\rangle_\mu = \langle g, E_Z f\rangle_\mu = \langle g, P_U E_Z f\rangle_\mu$; since both $E_Z P_U f$ and $P_U E_Z f$ are $\sigma(U)$-measurable, $E_Z P_U = P_U E_Z$. Therefore $(\id - E_Z) P_U X = P_U (\id - E_Z) X$, and orthogonal projection contraction yields
+\begin{align*}
+  \E_\mu[\Var_Z(P_U X)] &= \|(\id - E_Z) P_U X\|_{2,\mu}^2 = \|P_U (\id - E_Z) X\|_{2,\mu}^2 \\
+  &\le \|(\id - E_Z) X\|_{2,\mu}^2 = \E_\mu[\Var_Z(X)].
+\end{align*}
+Summing over $Z \in \calZ_B$ and bounding $\calD_B(X) \le -\langle X, \calL X\rangle_\mu$ proves~\eqref{eq:range-decoupled} (\leanid{commuting_projection_variance_contraction}, \leanid{bulk_collar_dirichlet_comparison_sum}).
+\end{proof}
+
+\begin{theorem}[Sharp Phase-Transition Refutation of Version~1's $U = B^{+r_{\mathrm{blk}}}$ Comparison]
+\label{thm:n4-threshold}
+Consider the minimal $N=4$ open Ising-$Z$ chain on $V = \{0,1,2,3\}$ with nearest-neighbor Hamiltonian $H = -J\sum_{i=0}^2 \sigma_i^z \sigma_{i+1}^z$ ($r_{\mathrm{int}} = 1$, $t := \tanh(\beta J) \in (0,1)$), single-site heat-bath updates $\calZ = \{\{i\} : i \in V\}$, $A = \{0,1\}$, $B = \{2\}$, and $r_{\mathrm{blk}} = 1$ (so $B^{+r_{\mathrm{blk}}} = \{1,2,3\}$ whereas $B^{+(r_{\mathrm{blk}}+r_{\mathrm{int}})} = V$). For the $\sigma(A)$-measurable observable $X := \sigma_0^z + \sigma_1^z$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item Exact closed-form Dirichlet functionals:
+  \begin{equation}
+    -\langle X, \calL X\rangle_\mu = \frac{(1-t^2)(2+t^2)}{1+t^2}, \quad
+    \calD_B(P_{B^{+1}} X) = \frac{(1-t^2)(1+t)^2}{1+t^2}, \quad
+    \calD_B(P_{B^{+2}} X) = \frac{1-t^2}{1+t^2}.
+    \label{eq:n4-exact}
+  \end{equation}
+  \item Exact violation excess and sharp threshold:
+  \begin{align}
+    \Delta_{\mathrm{v1}}(t) &:= \calD_B(P_{B^{+1}} X) - \bigl(-\langle X, \calL X\rangle_\mu\bigr)
+    = \frac{(1-t^2)(2t - 1)}{1+t^2} \;>\; 0 \notag\\
+    &\iff\; t > \frac{1}{2} \;\iff\; \beta J > \frac{1}{2}\ln 3.
+    \label{eq:n4-threshold}
+  \end{align}
+  \item \textbf{Exact rational witness ($e^{\beta J} = 2$, $t = 3/5$).} At $t = 3/5$: $-\langle X, \calL X\rangle_\mu = \frac{472}{425}$, $\calD_B(P_{B^{+1}} X) = \frac{512}{425}$, exact violation $\Delta_{\mathrm{v1}}(3/5) = \frac{8}{85} > 0$ (with $[E_{\{1\}}, P_{B^{+1}}] X \neq 0$ on all $16/16$ configurations), whereas the Theorem~\ref{thm:range-decoupled} extension gives $\calD_B(P_{B^{+2}} X) = \frac{8}{17} = \frac{200}{425} \le \frac{472}{425}$. Below threshold at $t = 1/3$, $\Delta_{\mathrm{v1}}(1/3) = -\frac{4}{15} < 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $X = \sigma_0^z + \sigma_1^z$ depends only on sites $\{0,1\}$, $\Var_2(X) = \Var_3(X) = 0$, while $\E_\mu[\Var_0(\sigma_0^z)] = 1 - t^2$ (boundary site) and $\E_\mu[\Var_1(\sigma_1^z)] = 1 - \frac{2t^2}{1+t^2} = \frac{1-t^2}{1+t^2}$ (interior site, since $E_{\{1\}}(\sigma_1^z) = \frac{t}{1+t^2}(\sigma_0^z + \sigma_2^z)$ and $\E_\mu[(\sigma_0^z + \sigma_2^z)^2] = 2 + 2t^2$). Summing yields $-\langle X, \calL X\rangle_\mu = \frac{(1-t^2)(2+t^2)}{1+t^2}$ (\leanid{v1_n4_exact_full_dirichlet_formula}). By the 1D Markov property, $P_{B^{+1}}(\sigma_0^z) = \E_\mu[\sigma_0^z \mid \sigma_1^z] = t\sigma_1^z$, so $P_{B^{+1}} X = (1+t)\sigma_1^z$. Because site $1 \in B^{+1}$ is an interior site while sites $2,3$ do not alter $\sigma_1^z$, $\calD_B(P_{B^{+1}} X) = (1+t)^2 \E_\mu[\Var_1(\sigma_1^z)] = \frac{(1-t^2)(1+t)^2}{1+t^2}$. Subtracting yields~\eqref{eq:n4-threshold} (\leanid{v1_n4_exact_excess_identity}, \leanid{v1_n4_sharp_phase_transition_threshold}). Conversely, $B^{+2} = V$ gives $P_{B^{+2}} X = X$, so $\calD_B(P_{B^{+2}} X) = \E_\mu[\Var_1(\sigma_1^z)] = \frac{1-t^2}{1+t^2}$. Substituting $t = 3/5$ and $t = 1/3$ gives part~(c) (\leanid{v1_n4_rational_counterexample_t_3_5}, \leanid{v1_n4_no_violation_below_threshold}).
+\end{proof}
+
+\begin{theorem}[Universal All-Dimension Collar-Shadow Vacuity Theorem]
+\label{thm:collar-shadow}
+Let $(G, \mu, \calZ_B, W_B, U)$ be as in Definition~\ref{def:graph-geom} on an \emph{arbitrary} finite graph $G = (V, E)$ (any dimension $d \ge 1$) with $U = B^{+(r_{\mathrm{blk}} + r_{\mathrm{int}})}$ and \emph{collar shadow} $S_B := U \setminus W_B$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Bulk-separated vacuity in every dimension.} Suppose $A \cap W_B = \emptyset$ and every path of length $\le r_{\mathrm{int}}$ between $A$ and $W_B$ intersects $S_B$ (which holds automatically whenever $d_G(A, W_B) \ge r_{\mathrm{int}}$, and in particular whenever $A \cap B^{+(r_{\mathrm{blk}} + r_{\mathrm{int}})} = \emptyset$). Then for \emph{every} $\sigma(A)$-measurable $X \in L^2(\mu)$,
+  \begin{equation}
+    P_U X \;=\; \E_\mu[X \mid \sigma(S_B)] \;=\; P_{S_B} X \quad \text{and} \quad \calD_B(P_U X) \;=\; 0 \quad \text{identically.}
+    \label{eq:all-dim-vacuity}
+  \end{equation}
+  Hence the image-space Poincaré constant $\lambda'_B(V_A) := \inf_{Y \in V_A \setminus \{0\}} \calD_B(Y)/\|Y\|_{2,\mu}^2$ (where $V_A = \{P_U X : X \text{ is }\sigma(A)\text{-measurable},\ \E_\mu[X]=0\}$) vanishes identically ($\lambda'_B(V_A) = 0$) whenever $V_A \neq \{0\}$.
+  \item \textbf{Partial-overlap vacuity.} More generally, even when $A \cap W_B \neq \emptyset$, if there exists a zero-mean $\sigma(A \setminus W_B)$-measurable observable $X$ with $P_{S_B} X \neq 0$ (which holds for every connected ferromagnetic Ising graph whenever $A \not\subseteq W_B$), then $P_U X \in V_A \setminus \{0\}$ has $\calD_B(P_U X) = 0$, so $\lambda'_B(V_A) = 0$.
+  \item \textbf{Exact rational 2D witness refuting Version~1 Remark~A.7.} On the 2D $2 \times 3$ Ising ladder ($V = \{0,1\} \times \{0,1,2\}$, $r_{\mathrm{int}}=1$, $e^{\beta J} = 2$) with $A = \{(0,0),(1,0)\}$, $S_B = \{(0,1),(1,1)\}$, $W_B = B = \{(0,2),(1,2)\}$, $r_{\mathrm{blk}} = 0$, and $X = \sigma_{0,0} + 2\sigma_{1,0} + 3\sigma_{0,0}\sigma_{1,0}$: $P_U X = P_{S_B} X$ holds on all $64/64$ configurations, $\Var_\mu(P_U X) = \frac{137113065}{26020201} > 0$, yet $\calD_B(P_U X) = 0$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Since $U = S_B \cup W_B$ and $S_B$ separates $A$ from $W_B$ at interaction range $r_{\mathrm{int}}$, the global Gibbs Markov property implies that $\sigma(A)$ and $\sigma(W_B)$ are conditionally independent given $\sigma(S_B)$. Thus $P_U X = \E_\mu[X \mid \sigma(S_B \cup W_B)] = \E_\mu[X \mid \sigma(S_B)] = P_{S_B} X$. For every $Z \in \calZ_B$, $Z \subseteq W_B$ is disjoint from $S_B$, so $S_B \subseteq Z^c$ and $P_{S_B} X$ is $\sigma(Z^c)$-measurable; hence $E_Z(P_U X) = E_Z(P_{S_B} X) = P_{S_B} X = P_U X$, giving $\Var_Z(P_U X) = 0$ for every $Z \in \calZ_B$ and $\calD_B(P_U X) = 0$ (\leanid{all_dim_collar_shadow_vacuity_single_block}, \leanid{all_dim_collar_shadow_vacuity_sum}). Part~(b) applies part~(a) to $A' := A \setminus W_B$. Part~(c) is verified by exact 64-configuration rational enumeration in Suite~3 (\leanid{ladder_2x3_exact_rational_vacuity_witness}).
+\end{proof}
+
+Figure~\ref{fig:bulk-collar} displays the exact $N=4$ phase transition of Theorem~\ref{thm:n4-threshold} alongside the 2D $2\times 3$ collar-shadow geometry of Theorem~\ref{thm:collar-shadow}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_bulk_collar_threshold.pdf}
+  \caption{(a) Exact $N=4$ bulk--collar Dirichlet functionals for $X = \sigma_0^z + \sigma_1^z$ versus $t = \tanh(\beta J)$ (Theorem~\ref{thm:n4-threshold}): Version~1's $B^{+1}$ extension exceeds the full Dirichlet form strictly for all $t > 1/2$ ($\beta J > \frac{1}{2}\ln 3$), with exact rational witness $+8/85$ at $t=3/5$, while the Theorem~\ref{thm:range-decoupled} $B^{+2}$ extension stays strictly below. (b) Exact 2D $2\times 3$ Ising ladder geometry illustrating Universal All-Dimension Collar-Shadow Vacuity (Theorem~\ref{thm:collar-shadow}): $P_U X = P_{S_B} X$ is invisible to every block $Z \subseteq W_B$, forcing $\calD_B(P_U X) = 0$ identically.}
+  \label{fig:bulk-collar}
+\end{figure}
+
+\section{Refutation of Version~1's Rate-Inheritance Statements and the All-\texorpdfstring{$N$}{N} Ising-\texorpdfstring{$Z$}{Z} Semigroup Paradox}
+\label{sec:paradox}
+
+We now resolve the two decisive dynamical failures of Version~1: its broken conditional Theorem~5.4 and its false semigroup decay claim in Corollary~A.6.
+
+\begin{theorem}[Two-Mechanism Refutation of Version~1 Theorem~5.4 and Product No-Go]
+\label{thm:v1-thm54-refutation}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Support-mismatch counterexample to v1 Theorem~5.4.} Consider a 7-site product system $V = \{0,1,2,3,4,5,6\}$ with $A=\{0,1\}$, $B=\{2,3,4\}$, $C=\{5,6\}$, $r_{\mathrm{blk}}=1$, product stationary state $\rho_\infty = \bigotimes_{i=0}^6 \rho_i$ (so $I_{\rho_\infty}(A:C|B) = 0$, $\varepsilon(w) = 0$), and decoupled single-site depolarizing/Davies generator $\calL = \sum_{i=0}^6 \gamma_i (E_i - \id)$ with $\gamma_2 = \gamma_3 = \gamma_4 = 10$ and $\gamma_0 = \gamma_1 = \gamma_5 = \gamma_6 = \frac{1}{100}$. Then Version~1 Hypothesis~(ii) holds on $B$ with $\lambda_B = 10$, and Version~1 Assumption~A.8 holds on $B^{+1} = \{1,2,3,4,5\}$ at $\varepsilon = 0$ (for any $X$ supported on site $1$, $\tilde{X} = X$ is supported on $B^{+1}$ with $\calD_B(X) = -\langle X, \calL X\rangle = \frac{1}{100}\|X\|^2$), yet $-\langle X, \calL X\rangle = \frac{1}{100}\|X\|^2$ is strictly smaller than $\lambda_B \|X\|^2 = 10\|X\|^2$ (\leanid{v1_thm54_support_mismatch_refutation}).
+  \item \textbf{Heterogeneous-rate product no-go theorem.} Even after patching Hypothesis~(ii) to $B^{+r}$, let $\rho_\infty = \rho_A \otimes \rho_B \otimes \rho_C$ be any finite-dimensional product state ($I_{\rho_\infty}(A:C|B) = 0$) with decoupled KMS-symmetric generator $\calL = \gamma_A \calL_A + \gamma_B \calL_B + \gamma_C \calL_C$ ($\gamma_A, \gamma_B, \gamma_C > 0$, each $\operatorname{gap}(\calL_X) = 1$, $\calF = \C\Iop$). Then static Markovness is exact ($\varepsilon(w) = 0$) and the collar gap $\lambda_B = \gamma_B$ can be made arbitrarily large, yet the bulk decay rate on $A$ is $\gamma_A$, which can be arbitrarily small ($\gamma_A < \gamma_B$, \leanid{heterogeneous_product_nogo_theorem}). Hence static Markovness plus a collar spectral gap cannot imply bulk decay rates without an explicit dynamical coupling or block-covering structure.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact All-$N$ 1D Ising-$Z$ Single-Spin Invariant Sector and Semigroup Decay Paradox]
+\label{thm:ising-paradox}
+Let $N \ge 3$ and consider the open-boundary $N$-site 1D Ising-$Z$ chain ($H = -J\sum_{i=0}^{N-2} \sigma_i^z \sigma_{i+1}^z$, $t := \tanh(\beta J) \in (0,1)$) under single-site heat-bath dynamics $\calL = \sum_{i=0}^{N-1} (E_i - \id)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact $\calL$-invariance of the linear spin sector.} The $N$-dimensional subspace $V^{(1)} := \operatorname{span}\{\sigma_0^z, \dots, \sigma_{N-1}^z\}$ is strictly $\calL$-invariant. In the basis $\{\sigma_0^z, \dots, \sigma_{N-1}^z\}$, the matrix $L_N(t)$ of $-\calL|_{V^{(1)}}$ (acting on coordinate columns) is tridiagonal with entries
+  \begin{align}
+    -\calL(\sigma_0^z) &= \sigma_0^z - t\sigma_1^z, \qquad
+    -\calL(\sigma_{N-1}^z) = \sigma_{N-1}^z - t\sigma_{N-2}^z, \notag\\
+    -\calL(\sigma_i^z) &= \sigma_i^z - \frac{t}{1+t^2}(\sigma_{i-1}^z + \sigma_{i+1}^z) \qquad (1 \le i \le N-2),
+    \label{eq:ising-tridiag}
+  \end{align}
+  and satisfies exact KMS symmetry $G_N(t) L_N(t) = (G_N(t) L_N(t))^\top$ with Gram matrix $(G_N(t))_{ij} = \langle \sigma_i^z, \sigma_j^z\rangle_\mu = t^{|i-j|}$.
+  \item \textbf{Exact $t=0$ single-spin instantaneous rates.} Every interior spin ($1 \le i \le N-2$) has exact instantaneous Dirichlet rate
+  \begin{equation}
+    r_{\mathrm{inst}}(t) := \frac{-\langle \sigma_i^z, \calL \sigma_i^z\rangle_\mu}{\langle \sigma_i^z, \sigma_i^z\rangle_\mu} = \frac{1 - t^2}{1 + t^2} = \sech(2\beta J) \;<\; 1 - t^2 = \frac{-\langle \sigma_0^z, \calL \sigma_0^z\rangle_\mu}{\langle \sigma_0^z, \sigma_0^z\rangle_\mu}.
+    \label{eq:r-inst}
+  \end{equation}
+  (At $\beta J = 1$, $r_{\mathrm{inst}}(\tanh 1) = \sech(2) = 0.265802\dots$, exactly reproducing Version~1's benchmark $\lambda'_B \approx 0.266$.)
+  \item \textbf{Exact closed-form magnetization Rayleigh quotient and universal $N \ge 3$ failure.} For the total magnetization $M_N := \sum_{i=0}^{N-1} \sigma_i^z \in V^{(1)}$,
+  \begin{equation}
+    \langle M_N, -\calL M_N\rangle_\mu = \frac{(1-t^2)(N + 2t^2)}{1+t^2}, \qquad
+    \|M_N\|_{2,\mu}^2 = N + 2\sum_{k=1}^{N-1} (N - k) t^k.
+    \label{eq:mag-exact}
+  \end{equation}
+  For \emph{every} $N \ge 3$ and \emph{every} $t \in (0, 1)$, $\|M_N\|_{2,\mu}^2 \ge N + 2(N-1)t + 2(N-2)t^2 > N + 2t^2$, yielding the universal strict inequality
+  \begin{equation}
+    R(M_N; t) := \frac{\langle M_N, -\calL M_N\rangle_\mu}{\|M_N\|_{2,\mu}^2} \;<\; r_{\mathrm{inst}}(t).
+    \label{eq:paradox-all-N}
+  \end{equation}
+  \item \textbf{Exact spectral sandwich, Perron--Frobenius overlap, and unbounded low-temperature separation.} The lowest eigenvalue $\lambda_1(N, t)$ of $-\calL|_{V^{(1)}}$ obeys the strict sandwich
+  \begin{equation}
+    \lambda_\infty(t) := \frac{(1 - t)^2}{1 + t^2} = 1 - \tanh(2\beta J) \;<\; \lambda_1(N, t) \;\le\; R(M_N; t) \;<\; r_{\mathrm{inst}}(t),
+    \label{eq:ising-sandwich}
+  \end{equation}
+  with exact separation ratio $r_{\mathrm{inst}}(t)/\lambda_\infty(t) = (1+t)/(1-t) = e^{2\beta J} \to \infty$ as $\beta J \to \infty$. Moreover, $P_N(t) := I_N - L_N(t)$ is an irreducible non-negative tridiagonal matrix, so its Perron--Frobenius eigenvector $\psi_{\min} \in V^{(1)}$ has strictly positive overlap $\langle \psi_{\min}, \sigma_i^z\rangle_\mu > 0$ with \emph{every} single spin $\sigma_i^z$. Therefore, for every $N \ge 3$, every $\beta J > 0$, and every interior site $i$,
+  \[
+    \lim_{\tau \to \infty} -\frac{1}{\tau}\ln \|e^{\tau \calL}(\sigma_i^z)\|_{2,\mu} \;=\; \lambda_1(N, t) \;\le\; R(M_N; t) \;<\; r_{\mathrm{inst}}(t),
+  \]
+  refuting Version~1 Corollary~A.6's claimed exponential decay bound $\|e^{\tau \calL}(\sigma_i^z)\|_{2,\mu} \le e^{-r_{\mathrm{inst}}\tau}$ at large $\tau$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a)--(b) Because $E_j(\sigma_i^z) = \sigma_i^z$ for $j \neq i$, $-\calL(\sigma_i^z) = \sigma_i^z - E_i(\sigma_i^z)$. For interior $1 \le i \le N-2$, the conditional expectation of $\sigma_i^z$ given $(\sigma_{i-1}^z, \sigma_{i+1}^z)$ equals $\frac{1}{2}\tanh(2\beta J)(\sigma_{i-1}^z + \sigma_{i+1}^z) = \frac{t}{1+t^2}(\sigma_{i-1}^z + \sigma_{i+1}^z)$, while at $i=0, N-1$ it equals $t\sigma_1^z$ and $t\sigma_{N-2}^z$, establishing~\eqref{eq:ising-tridiag} and~\eqref{eq:r-inst} (\leanid{ising_interior_instantaneous_rate_lt_boundary}).
+
+(c) Since $\sigma_j^z$ ($j \neq i$) is $\sigma(\{i\}^c)$-measurable, $\Var_i(M_N) = \Var_i(\sigma_i^z)$. Summing $2$ boundary sites and $N-2$ interior sites gives
+\[
+  \langle M_N, -\calL M_N\rangle_\mu = 2(1-t^2) + (N-2)\frac{1-t^2}{1+t^2} = \frac{(1-t^2)(N+2t^2)}{1+t^2}
+\]
+(\leanid{ising_magnetization_dirichlet_all_N}). Expanding $\|M_N\|_{2,\mu}^2 = \sum_{i,j} t^{|i-j|} = N + 2\sum_{k=1}^{N-1}(N-k)t^k$ gives $\|M_N\|_{2,\mu}^2 - (N + 2t^2) = 2(N-1)t + 2(N-3)t^2 + 2\sum_{k=3}^{N-1}(N-k)t^k \ge 4t > 0$ for every $N \ge 3$ and $t \in (0,1)$, proving~\eqref{eq:paradox-all-N} (\leanid{ising_magnetization_norm_lower_bound_all_N}, \leanid{ising_semigroup_paradox_all_N}, \leanid{ising_n3_exact_gap_difference}).
+
+(d) The Rayleigh--Ritz variational principle yields $\lambda_1(N, t) \le R(M_N; t)$. For the strict lower bound $\lambda_\infty(t) < \lambda_1(N, t)$, observe that $P_N(t)^\top = I_N - L_N(t)^\top$ is an irreducible non-negative tridiagonal matrix whose row sums equal $\frac{2t}{1+t^2}$ for $1 \le i \le N-2$ and $t$ for $i \in \{0, N-1\}$. Since $1 - t > \frac{(1-t)^2}{1+t^2} \iff t < \frac{2t}{1+t^2}$ for all $t \in (0,1)$ (\leanid{ising_collatz_wielandt_boundary_dominance}), the Collatz--Wielandt theorem for irreducible non-negative matrices guarantees that the spectral radius satisfies $\rho(P_N(t)^\top) < \max_i (P_N(t)^\top \mathbf{1})_i = \frac{2t}{1+t^2}$, hence $\lambda_1(N, t) = 1 - \rho(P_N(t)^\top) > 1 - \frac{2t}{1+t^2} = \frac{(1-t)^2}{1+t^2} = \lambda_\infty(t)$. Finally, $r_{\mathrm{inst}}(t)/\lambda_\infty(t) = \frac{1-t^2}{(1-t)^2} = \frac{1+t}{1-t} = e^{2\beta J}$ (\leanid{ising_exact_gap_separation_ratio}, \leanid{ising_unbounded_rate_separation}). By Perron--Frobenius, the unique ground state $\psi_{\min} = \sum_j c_j \sigma_j^z$ of $L_N(t)$ has strictly positive coordinates $c_j > 0$; since $G_N(t)_{ij} = t^{|i-j|} > 0$, $\langle \psi_{\min}, \sigma_i^z\rangle_\mu = \sum_j c_j t^{|i-j|} > 0$ for every site $i$, proving asymptotic decay at rate $\lambda_1(N, t) < r_{\mathrm{inst}}(t)$.
+\end{proof}
+
+Table~\ref{tab:ising-n9} and Figure~\ref{fig:ising-paradox} document the exact rational benchmarks on $N=9$ across $t \in \{1/4, 1/2, 3/4, 9/10\}$ and the $\beta J = 1$ benchmark, including the exact time-evolution crossover where $\|e^{\tau\calL}(\sigma_2^z)\|_{2,\mu}$ overtakes Version~1's refuted curve $e^{-0.2658\tau}$.
+
+\begin{table}[t]
+\centering
+\caption{Exact $N=9$ open 1D Ising-$Z$ single-spin sector rate hierarchy (Theorem~\ref{thm:ising-paradox}, Suite~4, \leanid{ising_n9_rational_benchmark_t_3_4}).}
+\label{tab:ising-n9}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$t = \tanh(\beta J)$ & Bulk $\lambda_\infty(t)$ & Gap $\lambda_1(9, t)$ & Magnetization $R(M_9; t)$ & Local $r_{\mathrm{inst}}(t)$ \\
+\midrule
+$t = 1/4$ & $9/17 \approx 0.529412$ & $0.562171$ & $1495040/2620227 \approx 0.570577$ & $15/17 \approx 0.882353$ \\
+$t = 1/2$ & $1/5 = 0.200000$ & $0.237705$ & $192/775 \approx 0.247742$ & $3/5 = 0.600000$ \\
+$t = 3/4$ & $1/25 = 0.040000$ & $0.064101$ & $774144/11141675 \approx 0.069482$ & $7/25 = 0.280000$ \\
+$t = \tanh(1) \approx 0.761594$ & $0.035972$ & $0.058922$ & $0.064280$ & $0.265802$ \\
+$t = 9/10$ & $1/181 \approx 0.005525$ & $0.014933$ & $1121000000/61073108509 \approx 0.018355$ & $19/181 \approx 0.104972$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_ising_semigroup_paradox.pdf}
+  \caption{(a) Exact rate hierarchy on the $N=9$ open 1D Ising-$Z$ chain (Theorem~\ref{thm:ising-paradox}): local instantaneous rate $r_{\mathrm{inst}} = \sech(2\beta J)$ separates exponentially from $R(M_9; t)$, exact gap $\lambda_1(9,t)$, and bulk limit $\lambda_\infty = 1 - \tanh(2\beta J)$. (b) Exact semigroup evolution $\|e^{t\calL}(\sigma_2^z)\|_{2,\mu}$ at $N=9, \beta J = 1$ overtaking Version~1 Corollary~A.6's refuted curve $e^{-0.2658 t}$ and decaying asymptotically at the true gap $\lambda_1 = 0.0589$.}
+  \label{fig:ising-paradox}
+\end{figure}
+
+\section{Unconditional Rate Inheritance via Overlapping Block Conditional Expectations Modulo \texorpdfstring{$\calF$}{F}}
+\label{sec:two-proj}
+
+The structural lesson of Theorems~\ref{thm:collar-shadow}--\ref{thm:ising-paradox} is clear: a single local collar Dirichlet form $\calD_B$ cannot control bulk modes separated from $B$. Genuine, unconditional rate inheritance modulo $\calF$ arises instead when the dynamics decomposes across \emph{overlapping blocks} covering the system (e.g.\ $R_1 = A \cup B$ and $R_2 = B \cup C$ overlapping on the collar $B$), so that static Markovness across $B$ controls the \emph{Friedrichs cosine} between the block fixed-point subalgebras $\calN_1, \calN_2$ modulo their joint fixed-point algebra $\calF = \calN_1 \cap \calN_2$~\cite{Halmos1969,KastoryanoBrandao2016}.
+
+\begin{theorem}[Unconditional Two-Projection Quotient Spectral Gap Theorem Modulo $\calF$]
+\label{thm:two-proj}
+Let $\calA \subseteq \calB(\calH)$ be a finite-dimensional von Neumann algebra with faithful state $\rho_\infty > 0$, and let $\calL = \calL_1 + \calL_2$ where each $\calL_j$ ($j \in \{1,2\}$) is KMS-symmetric with respect to $\rho_\infty$, has fixed-point subalgebra $\calN_j := \ker(\calL_j)$ with KMS-orthogonal conditional expectation $E_j : \calA \to \calN_j$, and satisfies a local sub-block Poincar\'e inequality
+\begin{equation}
+  -\langle X, \calL_j X\rangle_{\rho_\infty} \;\ge\; \lambda_j \|(\id - E_j) X\|_{2,\rho_\infty}^2 \qquad (\lambda_j > 0,\ \forall X \in \calA).
+  \label{eq:local-poincare}
+\end{equation}
+Let $\calF := \calN_1 \cap \calN_2 = \ker(\calL)$ with conditional expectation $E_{\calF}$, and define the static collar-overlap contraction (Friedrichs cosine)
+\begin{equation}
+  \eta := \|E_1 E_2 - E_{\calF}\|_{L^2(\rho_\infty) \to L^2(\rho_\infty)} = \sup_{\substack{u \in \calN_1 \cap \calF^\perp,\ v \in \calN_2 \cap \calF^\perp \\ \|u\| = \|v\| = 1}} |\operatorname{Re}\langle u, v\rangle_{\rho_\infty}| \;\in\; [0, 1].
+  \label{eq:friedrichs-eta}
+\end{equation}
+If $\eta < 1$, then $\calL$ unconditionally satisfies the quotient spectral gap bound on $\calF^\perp$:
+\begin{equation}
+  \lambda_{\calF^\perp}(\calL) \;\ge\; \Lambda(\lambda_1, \lambda_2; \eta)
+  := \frac{(\lambda_1 + \lambda_2) - \sqrt{(\lambda_1 - \lambda_2)^2 + 4\lambda_1\lambda_2 \eta^2}}{2}
+  \;\ge\; \min(\lambda_1, \lambda_2)(1 - \eta) \;>\; 0,
+  \label{eq:two-proj-gap}
+\end{equation}
+with \emph{exact equality} $\lambda_{\calF^\perp}(\calL_{\mathrm{blk}}) = \Lambda(\lambda_1, \lambda_2; \eta)$ for the block conditional-expectation generator $\calL_{\mathrm{blk}} = \lambda_1(E_1 - \id) + \lambda_2(E_2 - \id)$ whenever $\eta$ is attained.
+\end{theorem}
+
+\begin{proof}
+We give a self-contained, eigenvector-free Sum-of-Squares (SOS) proof valid in any inner-product space (formalized verbatim in Lean~4: \leanid{two_projection_sos_core_identity}, \leanid{two_projection_quotient_gap_theorem}). Let $X \in \calF^\perp$, set $u := E_1 X \in \calN_1 \cap \calF^\perp$ and $v := E_2 X \in \calN_2 \cap \calF^\perp$, and note $\|(\id - E_1)X\|^2 = \|X\|^2 - \|u\|^2$ and $\|(\id - E_2)X\|^2 = \|X\|^2 - \|v\|^2$. By~\eqref{eq:local-poincare},
+\[
+  -\langle X, \calL X\rangle_{\rho_\infty} \;\ge\; \lambda_1(\|X\|^2 - \|u\|^2) + \lambda_2(\|X\|^2 - \|v\|^2).
+\]
+Set $\mu := \lambda_1 + \lambda_2 - \Lambda(\lambda_1,\lambda_2;\eta) = \frac{1}{2}\bigl(\lambda_1 + \lambda_2 + \sqrt{(\lambda_1 - \lambda_2)^2 + 4\lambda_1\lambda_2\eta^2}\bigr)$. If $\eta = 0$, then $u \perp v$ and Bessel's inequality gives $\|u\|^2 + \|v\|^2 \le \|X\|^2$, so $\lambda_1\|u\|^2 + \lambda_2\|v\|^2 \le \max(\lambda_1,\lambda_2)\|X\|^2 = \mu\|X\|^2$. Assume $\eta \in (0, 1)$, so $\mu > \max(\lambda_1, \lambda_2)$ and $(\mu - \lambda_1)(\mu - \lambda_2) = \lambda_1\lambda_2\eta^2$. Using $\langle X, u\rangle = \|u\|^2$ and $\langle X, v\rangle = \|v\|^2$, direct expansion establishes the exact SOS identity
+\begin{align}
+  \mu\|X\|^2 - \lambda_1\|u\|^2 - \lambda_2\|v\|^2
+  &\;=\; \mu\left\|X - \frac{\lambda_1}{\mu}u - \frac{\lambda_2}{\mu}v\right\|^2
+  + A\|u\|^2 - 2\frac{\lambda_1\lambda_2}{\mu}\operatorname{Re}\langle u, v\rangle + B\|v\|^2,
+  \label{eq:sos-identity}
+\end{align}
+where $A := \frac{\lambda_1(\mu - \lambda_1)}{\mu} > 0$, $B := \frac{\lambda_2(\mu - \lambda_2)}{\mu} > 0$, and $C := \frac{\lambda_1\lambda_2\eta}{\mu}$ satisfy the exact discriminant identity
+\[
+  A B - C^2 \;=\; \frac{\lambda_1\lambda_2}{\mu^2}\Bigl((\mu - \lambda_1)(\mu - \lambda_2) - \lambda_1\lambda_2\eta^2\Bigr) \;=\; 0.
+\]
+By~\eqref{eq:friedrichs-eta}, $\operatorname{Re}\langle u, v\rangle \le \eta \|u\|\|v\|$; hence~\eqref{eq:sos-identity} is bounded below by
+\[
+  \mu\left\|X - \frac{\lambda_1}{\mu}u - \frac{\lambda_2}{\mu}v\right\|^2 + \frac{1}{A}\Bigl(A\|u\| - C\|v\|\Bigr)^2 \;\ge\; 0
+\]
+(\leanid{of_quadratic_discriminant_nonneg}). Rearranging $\mu\|X\|^2 \ge \lambda_1\|u\|^2 + \lambda_2\|v\|^2$ immediately gives $\lambda_1(\|X\|^2 - \|u\|^2) + \lambda_2(\|X\|^2 - \|v\|^2) \ge (\lambda_1 + \lambda_2 - \mu)\|X\|^2 = \Lambda(\lambda_1,\lambda_2;\eta)\|X\|^2$. Taking $\mu_{\min} = \max(\lambda_1,\lambda_2) + \min(\lambda_1,\lambda_2)\eta$ gives $(\mu_{\min}-\lambda_1)(\mu_{\min}-\lambda_2) \ge \lambda_1\lambda_2\eta^2$ and $\lambda_1+\lambda_2-\mu_{\min} = \min(\lambda_1,\lambda_2)(1-\eta) > 0$ (\leanid{two_projection_asymmetric_min_bound}, \leanid{two_projection_strict_positivity}). When $\eta$ is attained by unit vectors $u_0 \in \calN_1 \cap \calF^\perp$, $v_0 \in \calN_2 \cap \calF^\perp$ with $\langle u_0, v_0\rangle = \eta$, setting $X_0 := \frac{\lambda_1}{\mu}u_0 + \frac{\lambda_2}{\mu}v_0$ with $\|u_0\| = \sqrt{\frac{\mu-\lambda_2}{\lambda_1}}$, $\|v_0\| = \sqrt{\frac{\mu-\lambda_1}{\lambda_2}}$ makes both squares vanish simultaneously, attaining exact equality for $\calL_{\mathrm{blk}}$.
+\end{proof}
+
+\begin{theorem}[Exact Classical and Non-Abelian Quantum Attainments of Theorem~\ref{thm:two-proj}]
+\label{thm:exact-models}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{1D Ising-$Z$ overlapping-block inheritance (collar width $w$).} On an $N$-site open 1D Ising-$Z$ chain partitioned as $A$--$B$--$C$ with collar width $w = |B| \ge 1$ and overlapping blocks $R_1 = A \cup B$ ($E_1 = \E_\mu[\cdot\mid\sigma(C)]$), $R_2 = B \cup C$ ($E_2 = \E_\mu[\cdot\mid\sigma(A)]$), the exact Friedrichs cosine is $\eta(w) = t^{w+1} = (\tanh(\beta J))^{w+1}$ and $\calL_{\mathrm{blk}} = \gamma_1(E_1-\id) + \gamma_2(E_2-\id)$ has exact spectral gap $\Lambda(\gamma_1, \gamma_2; t^{w+1})$ (at $\gamma_1=\gamma_2=\gamma$, $\lambda_{\mathrm{gap}}(w) = \gamma(1 - t^{w+1})$). On the 5-spin chain ($A=\{0,1\}, B=\{2\}, C=\{3,4\}, w=1, e^{\beta J}=2 \Rightarrow t = 3/5, \gamma_1=\gamma_2=1$), exact $32\times 32$ rational matrix verification (Suite~5) confirms $\eta = 9/25$ via $(E_1 E_2 E_1 - E_{\calF})\allowbreak(E_1 E_2 E_1 - E_{\calF} - \frac{81}{625}I_{32}) = 0$ and the exact minimal polynomial $\operatorname{spec}(-\calL_{\mathrm{blk}}) = \{0,\, \frac{16}{25},\, 1,\, \frac{34}{25},\, 2\}$, attaining $\lambda_{\mathrm{gap}} = 16/25$ (\leanid{ising_5spin_two_block_exact_gap}).
+  \item \textbf{Non-abelian 4-dimensional DFS tilted-dephasing quantum model.} On the 2-qubit algebra $\calA = M_2(\C)_D \otimes M_2(\C)_S$ with stationary state $\rho_\infty = \rho_D \otimes (\Iop_2/2)$ ($\rho_D > 0$ arbitrary), let $E_1(M) = \frac{1}{2}(M + Z_S M Z_S)$ and $E_2(M) = \frac{1}{2}(M + n_\theta M n_\theta)$ where $n_\theta := \cos\theta\, Z_S + \sin\theta\, X_S$ ($\sin\theta \neq 0$), and $\calL = \gamma_1(E_1 - \id) + \gamma_2(E_2 - \id)$. Then:
+  \begin{enumerate}[label=(\roman*)]
+    \item The joint fixed-point algebra is the non-abelian 4-dimensional decoherence-free subalgebra $\calF = M_2(\C)_D \otimes \C\Iop_S$ ($\lambda_{\mathrm{prim}} = \alpha_{\mathrm{prim}} = 0$).
+    \item The exact Friedrichs cosine is $\eta = |\cos\theta|$, and the exact quotient spectrum on $\calF^\perp$ (each 4-fold degenerate) is $\{\Lambda(\gamma_1,\gamma_2;|\cos\theta|),\, \gamma_1+\gamma_2 - \Lambda(\gamma_1,\gamma_2;|\cos\theta|),\, \gamma_1+\gamma_2\}$, attaining exact equality in Theorem~\ref{thm:two-proj}. At the Pythagorean angle $(\cos\theta, \sin\theta) = (3/5, 4/5)$ and $\gamma_1 = \gamma_2 = 1$, $\operatorname{spec}(-\calL) = \{0^{(4)},\, (2/5)^{(4)},\, (8/5)^{(4)},\, 2^{(4)}\}$ (\leanid{dfs_tilted_dephasing_charpoly_exact}, \leanid{dfs_tilted_dephasing_symmetric_spectrum}).
+    \item On the system qubit $M_2(\C)_S$ (and on all product states $\rho_D \otimes \rho_S$), the Bloch-radius entropy function $\phi(u) := \frac{1+\sqrt{u}}{2}\ln(1+\sqrt{u}) + \frac{1-\sqrt{u}}{2}\ln(1-\sqrt{u}) = \frac{1}{2}\sum_{k=0}^\infty \frac{u^{k+1}}{(k+1)(2k+1)}$ has strictly increasing ratio $\phi(u)/u$ on $(0,1)$, whence $D(\rho_S \| E_j \rho_S) = \phi(r^2) - \phi(r_j^2) \ge (1 - r_j^2/r^2)D(\rho_S \| \Iop_2/2)$ (\leanid{bloch_superadditivity_qmlsi_step}) and therefore
+    \begin{align}
+      \EP(\rho_S) \;&\ge\; \gamma_1 D(\rho_S \| E_1 \rho_S) + \gamma_2 D(\rho_S \| E_2 \rho_S) \notag\\
+      &\ge\; \Lambda(\gamma_1, \gamma_2; |\cos\theta|)\,D(\rho_S \| \Iop_2/2),
+      \label{eq:bloch-qmlsi}
+    \end{align}
+    yielding the exact non-commuting tilted-dephasing quotient MLSI bound $\alpha_{\calF}(\calL_S) \ge \frac{1}{2}\Lambda(\gamma_1, \gamma_2; |\cos\theta|)$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) In the 1D Ising chain, for zero-mean $f \in L^2(\sigma(A))$ and $g \in L^2(\sigma(C))$, conditioning on the boundary spins $\sigma_{a-1}^z, \sigma_{a+w}^z$ reduces $\Cov_\mu(f, g)$ to the 2-state transfer matrix across $w+1$ bonds, whose sole non-trivial eigenvalue is $t^{w+1}$, giving $\eta = t^{w+1}$. Suite~5 verifies the exact 32-dimensional rational operator identities for $N=5, t=3/5$.
+
+(b) In the Pauli basis $\{\Iop, X, Y, Z\}$ of $M_2(\C)_S$, $-\calL_S$ leaves $\Iop$ fixed (eigenvalue $0$), maps $Y \mapsto (\gamma_1+\gamma_2)Y$, and acts on $\operatorname{span}\{X, Z\}$ as the $2\times 2$ matrix
+\[
+  M_{XZ} = \begin{pmatrix} \gamma_1 + \gamma_2 \cos^2\theta & -\gamma_2 \cos\theta\sin\theta \\ -\gamma_2\cos\theta\sin\theta & \gamma_2 \sin^2\theta \end{pmatrix},
+\]
+with $\Tr(M_{XZ}) = \gamma_1 + \gamma_2$ and $\det(M_{XZ}) = \gamma_1\gamma_2\sin^2\theta = \gamma_1\gamma_2(1 - \cos^2\theta)$, whose eigenvalues are $\frac{1}{2}(\gamma_1 + \gamma_2 \pm \sqrt{(\gamma_1-\gamma_2)^2 + 4\gamma_1\gamma_2\cos^2\theta})$. Tensoring with $\id_{M_2(\C)_D}$ yields 4-fold degeneracy of every eigenvalue and $\calF = M_2(\C)_D \otimes \C\Iop_S$. For~(iii), $\phi(u)/u = \frac{1}{2}\sum_{k=0}^\infty \frac{u^k}{(k+1)(2k+1)}$ is termwise strictly increasing on $(0,1)$, so for $0 \le r_j^2 \le r^2 < 1$, $\phi(r^2) - \phi(r_j^2) \ge (1 - r_j^2/r^2)\phi(r^2)$; summing over $j=1,2$ produces the exact Bloch-vector Rayleigh quotient of $-\calL_S$, which is bounded below by $\Lambda(\gamma_1, \gamma_2; |\cos\theta|)$.
+\end{proof}
+
+\begin{corollary}[Entropic $\chi^2$/R\'enyi-2 Bridge and Commuting Quotient-MLSI Tensorization]
+\label{cor:entropic-bridge}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Static entropic-to-spectral bridge.} Let $\mu_{AC}$ be a bipartite marginal on $A \times C$ with $\chi^2_{AC} := \chi^2(\mu_{AC} \| \mu_A \otimes \mu_C)$ and R\'enyi-2 mutual information $I_2(A:C) := \ln(1 + \chi^2_{AC})$. Since the Hilbert--Schmidt norm of $E_1 E_2 - E_{\calF}$ is $\sqrt{\chi^2_{AC}}$, we have $\eta^2 \le \chi^2_{AC} = e^{I_2(A:C)} - 1$. Whenever $e^{I_2(A:C)} - 1 < 1$ and $\lambda_1, \lambda_2 \ge \lambda_{\min} > 0$, Theorem~\ref{thm:two-proj} yields the explicit entropic rate-inheritance bound
+  \begin{equation}
+    \lambda_{\calF^\perp}(\calL_1 + \calL_2) \;\ge\; \lambda_{\min}\Bigl(1 - \sqrt{e^{I_2(A:C)} - 1}\Bigr) \;>\; 0
+    \label{eq:chi2-bridge}
+  \end{equation}
+  (\leanid{chi2_entropic_spectral_bridge}).
+  \item \textbf{Commuting two-block qMLSI tensorization modulo $\calF$.} Suppose $E_1, E_2$ are commuting $\rho_\infty$-preserving conditional expectations with $E_1 E_2 = E_2 E_1 = E_{\calF}$ ($\eta = 0$) and conditional relative-entropy subadditivity holds: $D(\rho \| E_{\calF}^*(\rho)) \le D(\rho \| E_1^*(\rho)) + D(\rho \| E_2^*(\rho))$ (which holds unconditionally for classical product/conditional-product conditional expectations and commuting quantum block projections~\cite{GaoJungeLaRacuente2020,BCGLPR2023}). If each block generator $\calL_j$ satisfies qMLSI with constant $\alpha_j > 0$ relative to $E_j^*$, then $\alpha_{\calF}(\calL_1 + \calL_2) \ge \min(\alpha_1, \alpha_2)$ (\leanid{commuting_two_block_qmlsi_tensorization}).
+\end{enumerate}
+\end{corollary}
+
+Figure~\ref{fig:two-proj} displays the unconditional Two-Projection Quotient Spectral Gap $\Lambda(\lambda_1, \lambda_2; \eta)$ alongside both exact attainments and the exponential collar-width inheritance $\lambda_{\mathrm{gap}}(w) = 1 - t^{w+1}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_two_projection_quotient_gap.pdf}
+  \caption{(a) Unconditional Two-Projection Quotient Spectral Gap $\Lambda(\lambda_1, \lambda_2; \eta)$ (Theorem~\ref{thm:two-proj}) versus static Friedrichs cosine $\eta$, highlighting both exact attainments: the 5-spin Ising overlapping-block model $(\frac{9}{25}, \frac{16}{25})$ and the 4D non-abelian DFS tilted-dephasing quantum model $(\frac{3}{5}, \frac{2}{5})$ (Theorem~\ref{thm:exact-models}). (b) Exponential convergence of the exact two-block Ising gap $\lambda_{\mathrm{gap}}(w) = 1 - t^{w+1}$ to the local block rate $\gamma = 1$ with increasing collar width $w$.}
+  \label{fig:two-proj}
+\end{figure}
+
+\section{Formal Verification Ledger, Scope, and Limitations}
+\label{sec:scope}
+
+\subsection{Complete Theorem-to-Lean-4.36.0 and Zero-Float Python Cross-Reference}
+
+All 48 algebraic, geometric, and rational theorem cores of Sections~\ref{sec:fixed-points}--\ref{sec:two-proj} are formalized in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0 \texttt{sorry}, 0 warnings, 0 \leanid{native_decide}; 19/48 theorems axiom-free and all 48 strictly within \texttt{[propext, Classical.choice, Quot.sound]}), paired with an AST-audited zero-float exact Python/SymPy suite (0 float literals, 0 float casts, 0 floating-point imports in \texttt{src/} and \texttt{tests/}). Table~\ref{tab:lean-ledger} maps every manuscript theorem to its machine-checked declarations.
+
+\begin{table}[t]
+\centering
+\caption{Complete cross-reference of manuscript theorems to all 48 audited Lean~4.36.0 declarations and 5 zero-float Python verification suites.}
+\label{tab:lean-ledger}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{2.65cm}p{1.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4 Module} & \textbf{Python} & \textbf{Audited Lean~4.36.0 Declarations (48 total)} \\
+\midrule
+Field \& Hilbert Core & \texttt{OrderedFieldCore} & All & \leanid{of_sq_nonneg}, \leanid{of_am_gm_sq}, \leanid{of_cauchy_schwarz_list}, \leanid{of_quadratic_discriminant_nonneg}, \leanid{of_projection_pythagoras}, \leanid{of_projection_contraction} (6) \\
+Thms.~\ref{thm:fr-sharpness}--\ref{thm:qmlsi-separation} & \texttt{RecoverabilityAnd} \texttt{FixedPoints} & Suites 1--2 & \leanid{fr_linear_recovery_slack}, \leanid{fr_classical_maximally_correlated_sharpness}, \leanid{fr_v1_factor_two_refuted_all_cptp}, \leanid{fixed_point_quotient_dirichlet_invariance}, \leanid{primitive_spectral_gap_vanishes_nontrivial_F}, \leanid{primitive_mlsi_vanishes_nontrivial_F}, \leanid{relative_entropy_pythagoras_modulo_F}, \leanid{universal_reset_quotient_mlsi_lower_bound}, \leanid{quotient_mlsi_spectral_linearization_bound}, \leanid{lsi_vs_qmlsi_asymmetric_separation} (10) \\
+Thms.~\ref{thm:range-decoupled}--\ref{thm:collar-shadow} & \texttt{BulkCollar} \texttt{Comparison} & Suite 3 & \leanid{commuting_projection_variance_contraction}, \leanid{bulk_collar_dirichlet_comparison_sum}, \leanid{v1_n4_exact_full_dirichlet_formula}, \leanid{v1_n4_exact_excess_identity}, \leanid{v1_n4_sharp_phase_transition_threshold}, \leanid{v1_n4_rational_counterexample_t_3_5}, \leanid{v1_n4_no_violation_below_threshold}, \leanid{all_dim_collar_shadow_vacuity_single_block}, \leanid{all_dim_collar_shadow_vacuity_sum}, \leanid{ladder_2x3_exact_rational_vacuity_witness} (10) \\
+Thms.~\ref{thm:v1-thm54-refutation}--\ref{thm:ising-paradox} & \texttt{IsingSemigroup} \texttt{Paradox} & Suite 4 & \leanid{v1_thm54_support_mismatch_refutation}, \leanid{heterogeneous_product_nogo_theorem}, \leanid{ising_interior_instantaneous_rate_lt_boundary}, \leanid{ising_magnetization_dirichlet_all_N}, \leanid{ising_magnetization_norm_lower_bound_all_N}, \leanid{ising_semigroup_paradox_all_N}, \leanid{ising_collatz_wielandt_boundary_dominance}, \leanid{ising_exact_gap_separation_ratio}, \leanid{ising_unbounded_rate_separation}, \leanid{ising_n9_rational_benchmark_t_3_4}, \leanid{ising_n3_exact_gap_difference} (11) \\
+Thms.~\ref{thm:two-proj}--\ref{thm:exact-models}, Cor.~\ref{cor:entropic-bridge} & \texttt{TwoProjection} \texttt{Inheritance} & Suite 5 & \leanid{two_projection_sos_core_identity}, \leanid{two_projection_quotient_gap_theorem}, \leanid{two_projection_symmetric_exact_gap}, \leanid{two_projection_asymmetric_min_bound}, \leanid{two_projection_strict_positivity}, \leanid{ising_5spin_two_block_exact_gap}, \leanid{dfs_tilted_dephasing_charpoly_exact}, \leanid{dfs_tilted_dephasing_symmetric_spectrum}, \leanid{bloch_superadditivity_qmlsi_step}, \leanid{chi2_entropic_spectral_bridge}, \leanid{commuting_two_block_qmlsi_tensorization} (11) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Honest Scope, Limitations, and Open Problems}
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Finite-dimensional Type~I restriction (Type~III AQFT retired).} All results in this manuscript hold strictly in finite-dimensional Type~I von Neumann algebras $\calA \subseteq \calB(\calH)$ with faithful stationary states $\rho_\infty > 0$. Constructing locality-compatible Type~I split approximations with quantitative split-stability bounds for Type~III AQFT local algebras remains open and is explicitly retired from this paper.
+  \item \textbf{Non-commuting quasi-local Davies blocks.} Theorem~\ref{thm:range-decoupled} applies to classical commuting (diagonal) heat-bath dynamics with finite interaction range $r_{\mathrm{int}}$, while Theorem~\ref{thm:two-proj} applies to any finite-dimensional quantum Lindbladian decomposing as $\calL = \calL_1 + \calL_2$ with KMS-orthogonal conditional expectations $E_1, E_2$. For genuinely non-commuting quantum many-body Hamiltonians, Davies jump operators are only quasi-local, and individual local terms need not be strictly supported on finite blocks or separately KMS-symmetric; extending Theorem~\ref{thm:two-proj} quantitatively to quasi-local perturbed conditional expectations (e.g.\ via~\cite{ChenRouze2025,KatoKuwahara2025}) remains an active frontier problem.
+  \item \textbf{Entangled-state qMLSI tensorization for non-commuting tilted dephasing.} While Theorem~\ref{thm:qmlsi-separation}(c) proves the universal dimension-independent qMLSI $\alpha_{\calF} \ge \gamma_{\min}/2$ for \emph{all} (including arbitrarily entangled) states under block conditional-expectation resets, our elementary Bloch-ball proof of~\eqref{eq:bloch-qmlsi} for the non-commuting tilted-dephasing generator applies to $M_2(\C)_S$ and product states $\rho_D \otimes \rho_S$. Establishing the sharp complete qMLSI constant (CLSI) on arbitrarily entangled states in $M_2(\C)_D \otimes M_2(\C)_S$ under non-commuting tilted dephasing requires non-commutative Bakry--\'Emery or complete-boundedness machinery~\cite{GaoJungeLaRacuente2020} beyond the elementary methods used here.
+  \item \textbf{Scope of Lean~4 formalization.} The standalone zero-Mathlib Lean~4.36.0 development machine-checks all 48 ordered-field, inner-product, SOS, rational-enumeration, and matrix-characteristic theorem cores. Analytic transcendental steps relying on calculus or operator-algebraic spectral theory (specifically the Fawzi--Renner existence theorem~\cite{FawziRenner2015}, Takesaki's conditional expectation existence~\cite{Takesaki1972}, Klein's inequality, Gr\"onwall's lemma, and the Collatz--Wielandt Perron--Frobenius theorem) are proved in full detail in the text and cross-checked symbolically in Python/SymPy.
+\end{enumerate}
+
+\section{Reproducibility and Software Availability}
+\label{sec:repro}
+
+The complete Lean~4.36.0 formalization, AST-audited zero-float Python/SymPy verification suite, pytest test suite, deterministic vector figure generator, and LaTeX manuscript sources are archived under the MIT license at
+\begin{center}
+  \url{https://github.com/lluiseriksson/geometric-markov-modulo-fixed-points-v2} \quad (tag \texttt{v1.0.0}).
+\end{center}
+Every verification gate can be reproduced verbatim from a clean checkout:
+\begin{verbatim}
+lake build
+lake env lean lean/AuditAxioms.lean
+python3 src/ast_zero_float_audit.py
+python3 src/exact_verify.py
+pytest -v -W error tests/
+python3 scripts/generate_figures.py
+\end{verbatim}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

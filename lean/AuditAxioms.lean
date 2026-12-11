@@ -1,0 +1,69 @@
+/-
+  AuditAxioms.lean
+  Axiom audit for all 48 headline theorems of ARR-2026-1HR3DENYAZ9S8VCR v2.
+  Confirms zero sorry, zero native_decide, and axioms strictly within
+  [propext, Classical.choice, Quot.sound].
+-/
+import OrderedFieldCore
+import RecoverabilityAndFixedPoints
+import BulkCollarComparison
+import IsingSemigroupParadox
+import TwoProjectionInheritance
+
+-- OrderedFieldCore (6)
+#print axioms MarkovFixedPoints.of_sq_nonneg
+#print axioms MarkovFixedPoints.of_am_gm_sq
+#print axioms MarkovFixedPoints.of_cauchy_schwarz_list
+#print axioms MarkovFixedPoints.of_quadratic_discriminant_nonneg
+#print axioms MarkovFixedPoints.InnerForm.of_projection_pythagoras
+#print axioms MarkovFixedPoints.InnerForm.of_projection_contraction
+
+-- RecoverabilityAndFixedPoints (10)
+#print axioms MarkovFixedPoints.fr_linear_recovery_slack
+#print axioms MarkovFixedPoints.fr_classical_maximally_correlated_sharpness
+#print axioms MarkovFixedPoints.fr_v1_factor_two_refuted_all_cptp
+#print axioms MarkovFixedPoints.fixed_point_quotient_dirichlet_invariance
+#print axioms MarkovFixedPoints.primitive_spectral_gap_vanishes_nontrivial_F
+#print axioms MarkovFixedPoints.primitive_mlsi_vanishes_nontrivial_F
+#print axioms MarkovFixedPoints.relative_entropy_pythagoras_modulo_F
+#print axioms MarkovFixedPoints.universal_reset_quotient_mlsi_lower_bound
+#print axioms MarkovFixedPoints.quotient_mlsi_spectral_linearization_bound
+#print axioms MarkovFixedPoints.lsi_vs_qmlsi_asymmetric_separation
+
+-- BulkCollarComparison (10)
+#print axioms MarkovFixedPoints.commuting_projection_variance_contraction
+#print axioms MarkovFixedPoints.bulk_collar_dirichlet_comparison_sum
+#print axioms MarkovFixedPoints.v1_n4_exact_full_dirichlet_formula
+#print axioms MarkovFixedPoints.v1_n4_exact_excess_identity
+#print axioms MarkovFixedPoints.v1_n4_sharp_phase_transition_threshold
+#print axioms MarkovFixedPoints.v1_n4_rational_counterexample_t_3_5
+#print axioms MarkovFixedPoints.v1_n4_no_violation_below_threshold
+#print axioms MarkovFixedPoints.all_dim_collar_shadow_vacuity_single_block
+#print axioms MarkovFixedPoints.all_dim_collar_shadow_vacuity_sum
+#print axioms MarkovFixedPoints.ladder_2x3_exact_rational_vacuity_witness
+
+-- IsingSemigroupParadox (11)
+#print axioms MarkovFixedPoints.v1_thm54_support_mismatch_refutation
+#print axioms MarkovFixedPoints.heterogeneous_product_nogo_theorem
+#print axioms MarkovFixedPoints.ising_interior_instantaneous_rate_lt_boundary
+#print axioms MarkovFixedPoints.ising_magnetization_dirichlet_all_N
+#print axioms MarkovFixedPoints.ising_magnetization_norm_lower_bound_all_N
+#print axioms MarkovFixedPoints.ising_semigroup_paradox_all_N
+#print axioms MarkovFixedPoints.ising_collatz_wielandt_boundary_dominance
+#print axioms MarkovFixedPoints.ising_exact_gap_separation_ratio
+#print axioms MarkovFixedPoints.ising_unbounded_rate_separation
+#print axioms MarkovFixedPoints.ising_n9_rational_benchmark_t_3_4
+#print axioms MarkovFixedPoints.ising_n3_exact_gap_difference
+
+-- TwoProjectionInheritance (11)
+#print axioms MarkovFixedPoints.two_projection_sos_core_identity
+#print axioms MarkovFixedPoints.two_projection_quotient_gap_theorem
+#print axioms MarkovFixedPoints.two_projection_symmetric_exact_gap
+#print axioms MarkovFixedPoints.two_projection_asymmetric_min_bound
+#print axioms MarkovFixedPoints.two_projection_strict_positivity
+#print axioms MarkovFixedPoints.ising_5spin_two_block_exact_gap
+#print axioms MarkovFixedPoints.dfs_tilted_dephasing_charpoly_exact
+#print axioms MarkovFixedPoints.dfs_tilted_dephasing_symmetric_spectrum
+#print axioms MarkovFixedPoints.bloch_superadditivity_qmlsi_step
+#print axioms MarkovFixedPoints.chi2_entropic_spectral_bridge
+#print axioms MarkovFixedPoints.commuting_two_block_qmlsi_tensorization

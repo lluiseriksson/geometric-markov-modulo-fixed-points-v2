@@ -1,0 +1,40 @@
+name = "geometric-markov-modulo-fixed-points"
+version = "2.0.0"
+defaultTargets = [
+  "OrderedFieldCore",
+  "RecoverabilityAndFixedPoints",
+  "BulkCollarComparison",
+  "IsingSemigroupParadox",
+  "TwoProjectionInheritance",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "OrderedFieldCore"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RecoverabilityAndFixedPoints"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "BulkCollarComparison"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "IsingSemigroupParadox"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TwoProjectionInheritance"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

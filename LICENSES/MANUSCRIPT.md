@@ -1,0 +1,1 @@
+The manuscript (`paper.tex`, `paper.pdf`, `paper.md`, `paper.txt`, `figures/`) is licensed under the Creative Commons Attribution 4.0 International License (CC-BY-4.0). Metadata files are dedicated to the public domain under CC0-1.0. Source code and verification artifacts (`lean/`, `src/`, `tests/`, `scripts/`, `data/`) are licensed under the MIT License.
