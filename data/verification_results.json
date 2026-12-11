@@ -15,7 +15,7 @@
     "status": "pass",
     "pythagoras_exact_zero_residual": true,
     "floor_exact_formula": "(1/4)*log(27/16)",
-    "lsi_vs_qmlsi_certificate_3pow8_lt_9pow5": "6561 < 59049"
+    "matched_lsi_vs_qmlsi_certificate_p_1_100": "3^4 = 81 < 99 => ln(99) > 4 > 98/25 = 4(1-2p)"
   },
   "suite_3_bulk_collar_and_2d_vacuity": {
     "status": "pass",
@@ -42,22 +42,26 @@
       "1/4": {
         "lambda_inf": "9/17",
         "R_M9": "1495040/2620227",
-        "r_inst": "15/17"
+        "r_inst": "15/17",
+        "lambda_1_sturm_bracket": "(275677/500000, 110271/200000)"
       },
       "1/2": {
         "lambda_inf": "1/5",
         "R_M9": "192/775",
-        "r_inst": "3/5"
+        "r_inst": "3/5",
+        "lambda_1_sturm_bracket": "(14457/62500, 231313/1000000)"
       },
       "3/4": {
         "lambda_inf": "1/25",
         "R_M9": "774144/11141675",
-        "r_inst": "7/25"
+        "r_inst": "7/25",
+        "lambda_1_sturm_bracket": "(12741/200000, 31853/500000)"
       },
       "9/10": {
         "lambda_inf": "1/181",
         "R_M9": "1121000000/61073108509",
-        "r_inst": "19/181"
+        "r_inst": "19/181",
+        "lambda_1_sturm_bracket": "(8419/500000, 16839/1000000)"
       }
     },
     "full_16state_invariance_verified": true

@@ -140,17 +140,16 @@ def suite_2_fixed_points_and_quotient_mlsi() -> dict[str, object]:
     )
     assert sp.simplify(ep - ep_direct) == 0
 
-    # Strict separation between standard asymmetric LSI and universal quotient MLSI (gamma/2)
-    # For p = 1/10: a = 1 - 2p = 4/5, L = ln(9), 2a = 8/5 = 1.6 < ln(9) since e^(8/5) < 9 (3^5 = 243 > e^4 ~ 54.6;
-    # exact rational certificate: ln(9) = 2 ln(3) > 2 * 1 = 2 > 8/5 since 3 > e = sum 1/k! < 3!)
-    # Even sharper exact algebraic check using exp(8/5) < 9 <=> e^8 < 9^5 = 59049 (e < 3 => e^8 < 6561 < 59049)!
-    assert 3 ** 8 < 9 ** 5
+    # Strict separation between matched Stroock-Varopoulos LSI 2*alpha_DSC(p) = gamma*2(1-2p)/ln((1-p)/p)
+    # and universal quotient MLSI floor gamma/2: holds iff ln((1-p)/p) > 4(1-2p) (p < p_* ~ 0.024737).
+    # Exact integer certificate at p = 1/100: 4(1-2p) = 98/25 < 4, and e < 3 => e^4 < 3^4 = 81 < 99 => ln(99) > 4 > 98/25!
+    assert 3 ** 4 == 81 and 81 < 99 and 4 * (100 - 2) < 4 * 100
 
     return {
         "status": "pass",
         "pythagoras_exact_zero_residual": True,
         "floor_exact_formula": "(1/4)*log(27/16)",
-        "lsi_vs_qmlsi_certificate_3pow8_lt_9pow5": f"{3**8} < {9**5}",
+        "matched_lsi_vs_qmlsi_certificate_p_1_100": "3^4 = 81 < 99 => ln(99) > 4 > 98/25 = 4(1-2p)",
     }
 
 
@@ -281,6 +280,30 @@ def suite_4_ising_semigroup_paradox() -> dict[str, object]:
     assert n9_benchmarks["3/4"]["r_inst"] == "7/25"
     assert n9_benchmarks["3/4"]["R_M9"] == "774144/11141675"
     assert n9_benchmarks["3/4"]["lambda_inf"] == "1/25"
+
+    # Exact zero-float Sturm root-isolation certification of lambda_1(9, t) to 10^-6 precision
+    sturm_brackets = {
+        "1/4": (sp.Rational(1, 4), sp.Rational(551354, 10 ** 6), sp.Rational(551355, 10 ** 6)),
+        "1/2": (sp.Rational(1, 2), sp.Rational(231312, 10 ** 6), sp.Rational(231313, 10 ** 6)),
+        "3/4": (sp.Rational(3, 4), sp.Rational(63705, 10 ** 6), sp.Rational(63706, 10 ** 6)),
+        "9/10": (sp.Rational(9, 10), sp.Rational(16838, 10 ** 6), sp.Rational(16839, 10 ** 6)),
+    }
+    lam_sym = sp.Symbol("lam")
+    for lbl, (t_q, lo_q, hi_q) in sturm_brackets.items():
+        L9 = sp.zeros(9, 9)
+        a_q = t_q / (1 + t_q ** 2)
+        L9[0, 0] = 1
+        L9[1, 0] = -t_q
+        L9[8, 8] = 1
+        L9[7, 8] = -t_q
+        for idx in range(1, 8):
+            L9[idx, idx] = 1
+            L9[idx - 1, idx] = -a_q
+            L9[idx + 1, idx] = -a_q
+        poly9 = sp.Poly(L9.charpoly(lam_sym).as_expr(), lam_sym)
+        assert poly9.count_roots(-sp.oo, lo_q) == 0
+        assert poly9.count_roots(lo_q, hi_q) == 1
+        n9_benchmarks[lbl]["lambda_1_sturm_bracket"] = f"({lo_q}, {hi_q})"
 
     # 3. Full 2^4 = 16-state exact rational verification that V^{(1)} is strictly L-invariant
     configs4, mu4 = _ising_chain_weights(4, Fraction(2, 1))

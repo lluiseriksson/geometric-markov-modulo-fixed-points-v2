@@ -65,38 +65,38 @@ def make_fig1() -> None:
     ax1.legend(loc="lower left", frameon=True, framealpha=0.92)
     ax1.grid(alpha=0.22)
 
-    # Panel (b): 2D 2x3 Ising ladder collar-shadow diagram
-    ax2.set_xlim(-0.5, 2.7)
-    ax2.set_ylim(-0.55, 1.65)
+    # Panel (b): 2D 2x3 Ising ladder collar-shadow diagram (clean non-overlapping layout)
+    ax2.set_xlim(-0.55, 2.65)
+    ax2.set_ylim(-0.85, 1.80)
     ax2.axis("off")
     ax2.set_title(r"(b) 2D $2\times 3$ ladder collar-shadow vacuity")
 
     # Region boxes
-    ax2.add_patch(patches.FancyBboxPatch((-0.32, -0.28), 0.64, 1.56, boxstyle="round,pad=0.06",
+    ax2.add_patch(patches.FancyBboxPatch((-0.34, -0.32), 0.68, 1.60, boxstyle="round,pad=0.05",
                                          fc="#e8f1fa", ec="#1f4e79", lw=1.4))
-    ax2.add_patch(patches.FancyBboxPatch((0.68, -0.28), 0.64, 1.56, boxstyle="round,pad=0.06",
+    ax2.add_patch(patches.FancyBboxPatch((0.66, -0.32), 0.68, 1.60, boxstyle="round,pad=0.05",
                                          fc="#fff5d6", ec="#b37b00", lw=1.4, ls="--"))
-    ax2.add_patch(patches.FancyBboxPatch((1.68, -0.28), 0.64, 1.56, boxstyle="round,pad=0.06",
+    ax2.add_patch(patches.FancyBboxPatch((1.66, -0.32), 0.68, 1.60, boxstyle="round,pad=0.05",
                                          fc="#e7f5e8", ec="#2e7d32", lw=1.4))
-    # Outer U = S_B U W_B box
-    ax2.add_patch(patches.FancyBboxPatch((0.58, -0.38), 1.84, 1.76, boxstyle="round,pad=0.05",
+    # Outer U = S_B U W_B dashed frame
+    ax2.add_patch(patches.FancyBboxPatch((0.55, -0.45), 1.90, 1.86, boxstyle="round,pad=0.05",
                                          fc="none", ec="#444444", lw=1.1, ls=":"))
 
-    pos = [(0, 1), (0, 0), (1, 1), (1, 0), (2, 1), (2, 0)]
+    pos = [(0, 1.0), (0, 0.05), (1, 1.0), (1, 0.05), (2, 1.0), (2, 0.05)]
     edges = [(0, 1), (2, 3), (4, 5), (0, 2), (1, 3), (2, 4), (3, 5)]
     for u, v in edges:
         ax2.plot([pos[u][0], pos[v][0]], [pos[u][1], pos[v][1]], color="#444444", lw=1.5, zorder=1)
     colors = ["#1f4e79", "#1f4e79", "#b37b00", "#b37b00", "#2e7d32", "#2e7d32"]
     labels = ["(0,0)", "(1,0)", "(0,1)", "(1,1)", "(0,2)", "(1,2)"]
     for (x, y), col, lbl in zip(pos, colors, labels):
-        ax2.scatter([x], [y], s=260, color=col, edgecolors="white", lw=1.2, zorder=3)
-        ax2.text(x, y - 0.19, lbl, ha="center", va="top", fontsize=7.5, color="#222222")
+        ax2.scatter([x], [y], s=230, color=col, edgecolors="white", lw=1.2, zorder=3)
+        ax2.text(x, y - 0.18, lbl, ha="center", va="top", fontsize=7.5, color="#222222")
 
-    ax2.text(0.0, 1.42, r"Bulk $A$", ha="center", fontsize=9, fontweight="bold", color="#1f4e79")
-    ax2.text(1.0, 1.42, r"Shadow $S_B$", ha="center", fontsize=9, fontweight="bold", color="#9a6800")
-    ax2.text(2.0, 1.42, r"Collar $W_B=B$", ha="center", fontsize=9, fontweight="bold", color="#2e7d32")
-    ax2.text(1.5, -0.50, r"$U = S_B \cup W_B$: $P_U X = P_{S_B} X \Rightarrow \mathcal{D}_B(P_U X) = 0$ identically",
-             ha="center", fontsize=8.3, color="#222222")
+    ax2.text(0.0, 1.56, r"Bulk $A$", ha="center", fontsize=8.8, fontweight="bold", color="#1f4e79")
+    ax2.text(1.0, 1.56, r"Shadow $S_B$", ha="center", fontsize=8.8, fontweight="bold", color="#9a6800")
+    ax2.text(2.0, 1.56, r"Collar $W_B=B$", ha="center", fontsize=8.8, fontweight="bold", color="#2e7d32")
+    ax2.text(1.05, -0.72, r"$U = S_B \cup W_B$: $P_U X = P_{S_B} X \Rightarrow \mathcal{D}_B(P_U X) = 0$",
+             ha="center", fontsize=8.2, color="#222222")
 
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig1_bulk_collar_threshold.pdf")
@@ -245,9 +245,9 @@ def make_fig3() -> None:
 def make_fig4() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 3.8))
 
-    # Panel (a): LSI vs Quotient MLSI on 2-state reset channel
+    # Panel (a): Matched Stroock-Varopoulos LSI vs Quotient MLSI on 2-state reset channel
     ps = np.geomspace(1e-4, 0.4999, 160)
-    lsi = (1 - 2 * ps) / np.log((1 - ps) / ps)
+    matched_lsi = 2.0 * (1 - 2 * ps) / np.log((1 - ps) / ps)
     qmlsi = []
     q_grid = np.linspace(1e-6, 1 - 1e-6, 4000)
     for p in ps:
@@ -257,12 +257,14 @@ def make_fig4() -> None:
         qmlsi.append(float(np.min((dqp + dpq) / (2 * dqp))))
 
     ax1.semilogx(ps, qmlsi, lw=2.2, color="#1f4e79", label=r"Exact Quotient MLSI $\alpha_{\mathcal{F}}(p)/\gamma$")
-    ax1.axhline(0.5, lw=1.7, ls="--", color="#2e7d32", label=r"Universal proved floor $1/2$ (Thm. 2.3)")
-    ax1.semilogx(ps, lsi, lw=2.0, ls="-.", color="#b83227",
-                 label=r"Standard LSI $\frac{1-2p}{\ln((1-p)/p)} \to 0$")
+    ax1.axhline(0.5, lw=1.7, ls="--", color="#2e7d32", label=r"Universal proved floor $1/2$ (Thm. 2.4(c))")
+    ax1.semilogx(ps, matched_lsi, lw=2.0, ls="-.", color="#b83227",
+                 label=r"Matched LSI $2\alpha_{\mathrm{DSC}}/\gamma = \frac{2(1-2p)}{\ln((1-p)/p)} \to 0$")
+    ax1.axvline(0.024737, color="#666666", ls=":", lw=1.1)
+    ax1.text(0.028, 0.12, r"$p_* \approx 0.0247$", fontsize=8.0, color="#444444")
     ax1.set_xlabel(r"Minimal within-block probability $p$ (log scale)")
     ax1.set_ylabel(r"Normalized entropic rate constant ($/\gamma$)")
-    ax1.set_title(r"(a) Universal Quotient MLSI vs. vanishing LSI")
+    ax1.set_title(r"(a) Universal Quotient MLSI vs. matched LSI")
     ax1.set_xlim(1e-4, 0.5)
     ax1.set_ylim(0.0, 1.08)
     ax1.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=8.0)

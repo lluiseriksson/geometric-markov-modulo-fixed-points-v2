@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this manuscript or formal verification suite, please cite it as below."
 title: "Geometric Markov Bounds, Quotient-Space Contraction, and Structural Obstructions to Rate Inheritance Modulo Fixed-Point Algebras"
-version: "v2 (code v1.0.0)"
+version: "v2 (code v1.0.1)"
 date-released: "2026-12-11"
 authors:
   - family-names: Eriksson

@@ -9,5 +9,5 @@
   - `src/exact_verify.py`: PASS (5/5 exact rational & symbolic suites via `fractions.Fraction` and SymPy `Rational`).
   - `pytest -v -W error tests/`: PASS (6/6 tests).
 - **Manuscript & Presentation Gate:**
-  - `paper.pdf` (18 pages A4, 4 vector PDF figures, 0 LaTeX warnings, 0 overfull hboxes, canonical Page-1 bold vertical AIRR.SCIENCE stamp, SHA-256 `95c3a8113c7c8485d3c57a1d647686fa8bdc4263653ad81adc3a409f43ea6033`).
+  - `paper.pdf` (18 pages A4, 4 vector PDF figures, 0 LaTeX warnings, 0 overfull hboxes, canonical Page-1 bold vertical AIRR.SCIENCE stamp, SHA-256 `da7c169ba4769da99ea533315fccaea802d9e0d1a49c755c585a168f52c1a486`).
   - `check_pdf_presentation.py --pdf paper.pdf --arr-id ARR-2026-1HR3DENYAZ9S8VCR`: PASSED.

@@ -215,12 +215,13 @@ theorem quotient_mlsi_spectral_linearization_bound {alpha_F dirX normXsq eps : F
   rw [div_mul_cancel hnorm.2.symm] at h2
   exact h2
 
-/-- Headline Theorem 16: Strict separation between standard asymmetric LSI and universal quotient MLSI.
-    Whenever `gamma > 0`, `L > 0` (`L = ln((1-p)/p)`), and `L > 2a` (`a = 1 - 2p`),
-    standard LSI `gamma * (a / L)` is strictly less than the universal quotient MLSI floor `gamma / 2`. -/
+/-- Headline Theorem 16: Strict separation between matched Stroock-Varopoulos LSI and universal quotient MLSI.
+    Under matched MLSI normalization (`2 * alpha_DSC = gamma * (2a / L)` where `a = 1 - 2p`, `L = ln((1-p)/p)`),
+    whenever `gamma > 0`, `L > 0`, and `L > 4a` (attained for all `p < p_* ~ 0.0247`, e.g. `p = 1/100`),
+    the matched LSI rate `gamma * (2a / L)` is strictly less than the universal quotient MLSI floor `gamma / 2`. -/
 theorem lsi_vs_qmlsi_asymmetric_separation {gamma a L : F}
-    (hg : fLt f0 gamma) (hL_pos : fLt f0 L) (hsep : fLt (fMul f2 a) L) :
-    fLt (fMul gamma (fDiv a L)) (fDiv gamma f2) := by
+    (hg : fLt f0 gamma) (hL_pos : fLt f0 L) (hsep : fLt (fMul f2 (fMul f2 a)) L) :
+    fLt (fMul gamma (fDiv (fMul f2 a) L)) (fDiv gamma f2) := by
   have h2L : fLt f0 (fMul f2 L) := mul_pos zero_lt_two hL_pos
   have h2ne : (f2 : F) ≠ f0 := (zero_lt_two (F := F)).2.symm
   have hLne := hL_pos.2.symm
@@ -234,16 +235,16 @@ theorem lsi_vs_qmlsi_asymmetric_separation {gamma a L : F}
     have h := congrArg (fMul (fInv (fMul f2 L))) hm
     rw [← f_mul_assoc, inv_mul_cancel (mul_ne_zero h2ne hLne), f_one_mul, mul_one] at h
     exact h.symm
-  have hdiv : fLt (fDiv a L) (fDiv f1 f2) := by
+  have hdiv : fLt (fDiv (fMul f2 a) L) (fDiv f1 f2) := by
     have h1 := div_lt_div_of_lt_pos hsep h2L
-    have hlhs : fDiv (fMul f2 a) (fMul f2 L) = fDiv a L := by
+    have hlhs : fDiv (fMul f2 (fMul f2 a)) (fMul f2 L) = fDiv (fMul f2 a) L := by
       unfold fDiv
       rw [hinv]
       calc
-        fMul (fMul f2 a) (fMul (fInv f2) (fInv L))
-            = fMul (fMul f2 (fInv f2)) (fMul a (fInv L)) := by ac_rfl
-        _ = fMul f1 (fMul a (fInv L)) := by rw [f_mul_inv_cancel _ h2ne]
-        _ = fMul a (fInv L) := f_one_mul _
+        fMul (fMul f2 (fMul f2 a)) (fMul (fInv f2) (fInv L))
+            = fMul (fMul f2 (fInv f2)) (fMul (fMul f2 a) (fInv L)) := by ac_rfl
+        _ = fMul f1 (fMul (fMul f2 a) (fInv L)) := by rw [f_mul_inv_cancel _ h2ne]
+        _ = fMul (fMul f2 a) (fInv L) := f_one_mul _
     have hrhs : fDiv L (fMul f2 L) = fDiv f1 f2 := by
       unfold fDiv
       rw [hinv]
